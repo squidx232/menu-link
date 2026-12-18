@@ -1,6 +1,9 @@
 leads/
 finance/
 playbooks/
+ops/
+.env
+*.env
 .DS_Store
 Thumbs.db
 *.log
