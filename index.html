@@ -47,6 +47,27 @@
 
     body.lang-ar {
       font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.75;
+    }
+
+    body.lang-ar * {
+      letter-spacing: 0 !important;
+    }
+
+    body.lang-ar .hero-title,
+    body.lang-ar .section-title,
+    body.lang-ar .price-name,
+    body.lang-ar .brand-wordmark {
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
     }
 
     button, input, select {
@@ -64,15 +85,39 @@
       padding: 0 20px;
     }
 
-    /* Branded Navbar */
+    /* Branded Navbar & Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--copper) 0%, #F28B50 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    html[dir="rtl"] .scroll-progress {
+      transform-origin: right center;
+    }
+
     .nav {
-      background: rgba(18, 15, 13, 0.94);
-      backdrop-filter: blur(10px);
+      background: rgba(18, 15, 13, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-dark);
       color: #FBF8F3;
       position: sticky;
       top: 0;
       z-index: 40;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(18, 15, 13, 0.98);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     }
 
     .nav-inner {
@@ -235,6 +280,8 @@
     }
 
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -245,7 +292,15 @@
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.28s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.985);
     }
 
     .btn-copper {
@@ -396,6 +451,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ctrl-chip:hover {
+      border-color: #6B5E54;
+      transform: translateY(-1px);
     }
 
     .ctrl-chip.active {
@@ -413,20 +474,23 @@
 
     /* Interactive 3D Phone Frame */
     .phone-stage {
+      position: relative;
       perspective: 1100px;
       display: flex;
       justify-content: center;
     }
 
     .phone-frame {
+      position: relative;
       background: #090807;
       border: 1px solid #3A312B;
       border-radius: 32px;
       padding: 10px;
-      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 28px 56px rgba(0, 0, 0, 0.5);
       max-width: 400px;
       width: 100%;
       transform-style: preserve-3d;
+      will-change: transform;
     }
 
     .phone-bar {
@@ -514,11 +578,18 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .venue-card:hover {
+      transform: translateY(-5px);
+      border-color: #D6C9B8;
+      box-shadow: 0 20px 38px rgba(18, 15, 13, 0.08);
     }
 
     .venue-img-wrap {
       overflow: hidden;
-      height: 210px;
+      height: 248px;
       background: var(--surface-alt);
     }
 
@@ -566,6 +637,11 @@
       height: 52px;
       object-fit: cover;
       border-radius: 6px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .venue-card:hover .venue-mini-strip img:hover {
+      transform: scale(1.06);
     }
 
     /* Interactive SaaS Savings Calculator */
@@ -714,10 +790,21 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 42px rgba(18, 15, 13, 0.08);
     }
 
     .price-card.featured {
       border: 2px solid var(--ink);
+      box-shadow: 0 14px 30px rgba(18, 15, 13, 0.06);
+    }
+
+    .price-card.featured:hover {
+      box-shadow: 0 24px 48px rgba(200, 80, 26, 0.14);
     }
 
     .price-head {
@@ -840,10 +927,112 @@
     .footer-links a:hover {
       color: #FFFFFF;
     }
+
+    /* Editorial Proof Band (Asymmetric 2-Column) */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 840px) {
+      .proof-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+    }
+
+    .proof-list {
+      list-style: none;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .proof-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .proof-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--copper);
+      font-weight: 600;
+      padding-top: 2px;
+    }
+
+    .ticket-proof {
+      background: var(--espresso);
+      color: #FBF8F3;
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 20px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ticket-proof:hover {
+      transform: translateY(-3px);
+    }
+
+    .ticket-proof-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--copper-bright);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .ticket-proof-total {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #3A312B;
+      display: flex;
+      justify-content: space-between;
+      color: #7ED9A4;
+      font-weight: 600;
+    }
+
+    /* Safe CSS Scroll Reveals */
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-ready.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-ready {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <nav class="nav">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <nav class="nav" id="mainNav">
     <div class="container nav-inner">
       <a href="./index.html" class="brand-lockup">
         <svg class="brand-svg" id="navLogoSvg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -894,15 +1083,15 @@
 
         <div class="metrics-row hero-anim">
           <div>
-            <div class="metric-val" id="mLoad">0.4s</div>
+            <div class="metric-val"><span class="ltr-num" id="mLoad">0.4s</span></div>
             <div class="metric-lbl" id="mLoadLbl">Mobile page load</div>
           </div>
           <div>
-            <div class="metric-val" id="mFee">$0/mo</div>
+            <div class="metric-val"><span class="ltr-num" id="mFee">$0/mo</span></div>
             <div class="metric-lbl" id="mFeeLbl">Recurring SaaS rent</div>
           </div>
           <div>
-            <div class="metric-val" id="mComm">0%</div>
+            <div class="metric-val"><span class="ltr-num" id="mComm">0%</span></div>
             <div class="metric-lbl" id="mCommLbl">Order commission</div>
           </div>
         </div>
@@ -969,6 +1158,40 @@
     </div>
   </section>
 
+  <section class="section" id="flow">
+    <div class="container">
+      <div class="proof-grid">
+        <div class="reveal-block">
+          <span class="section-kicker" id="flowKicker">What Arrives at Your Counter</span>
+          <h2 class="section-title" id="flowTitle">Zero app downloads. One clean ticket in three seconds.</h2>
+          <p class="section-sub" id="flowSub">Guests scan your table tent, tap real dish photos in English or Arabic, and dispatch an itemized ticket—or browse in pure View-Only mode.</p>
+          <ul class="proof-list">
+            <li><span class="proof-num">01</span><span id="f1Title">Opens directly in Safari or Chrome in under 1 second—no 15 MB PDF zoom.</span></li>
+            <li><span class="proof-num">02</span><span id="f2Title">Switches instantly between English (LTR) and Arabic (RTL) with local currency.</span></li>
+            <li><span class="proof-num">03</span><span id="f3Title">Routes orders straight to WhatsApp, SMS text, or Email with 0% commission.</span></li>
+          </ul>
+        </div>
+
+        <div class="ticket-proof reveal-card ltr-num" aria-label="Sample order ticket">
+          <div class="ticket-proof-head">
+            <span>Table 04 · WhatsApp / SMS Ticket</span>
+            <span>0% Fee</span>
+          </div>
+          <div>
+            2x Iced Oat Latte (Less Ice)<br />
+            1x Butter Croissant (Warmed)<br />
+            1x Halloumi &amp; Herb Panini<br />
+            Note: No sesame, serve together
+          </div>
+          <div class="ticket-proof-total">
+            <span>Total</span>
+            <span>$24.50</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="venues">
     <div class="container">
       <div class="section-head reveal-block">
@@ -987,11 +1210,6 @@
               <h3 id="v1Title">Specialty Coffee Bars</h3>
               <p id="v1Desc">Highlight single-origin notes, milk alternatives, and iced drinks with instant table ordering to your counter WhatsApp.</p>
             </div>
-            <div class="venue-mini-strip">
-              <img src="./assets/images/flat-white.jpg" alt="Flat white" loading="lazy" />
-              <img src="./assets/images/iced-latte.jpg" alt="Iced latte" loading="lazy" />
-              <img src="./assets/images/matcha.jpg" alt="Iced matcha" loading="lazy" />
-            </div>
           </div>
         </article>
 
@@ -1004,27 +1222,17 @@
               <h3 id="v2Title">Artisan Bakehouses</h3>
               <p id="v2Desc">Showcase fresh morning pastries and cakes with dietary tags and one-tap pickup pre-orders before items sell out.</p>
             </div>
-            <div class="venue-mini-strip">
-              <img src="./assets/images/croissant.jpg" alt="Butter croissant" loading="lazy" />
-              <img src="./assets/images/cinnamon-roll.jpg" alt="Cinnamon roll" loading="lazy" />
-              <img src="./assets/images/cheesecake.jpg" alt="Baked cheesecake" loading="lazy" />
-            </div>
           </div>
         </article>
 
         <article class="venue-card reveal-card">
           <div class="venue-img-wrap">
-            <img src="./assets/images/coffee-pour.jpg" alt="Pour-over coffee brewing" class="venue-img" loading="lazy" />
+            <img src="./assets/images/coffee-pour.jpg" alt="Bistro plate and pour-over coffee" class="venue-img" loading="lazy" />
           </div>
           <div class="venue-body">
             <div>
               <h3 id="v3Title">Bistros &amp; Food Trucks</h3>
               <p id="v3Desc">Turn queues into tapped orders—guests pick their sandwich or plate in seconds and copy or send an itemized ticket.</p>
-            </div>
-            <div class="venue-mini-strip">
-              <img src="./assets/images/turkey-ciabatta.jpg" alt="Turkey ciabatta" loading="lazy" />
-              <img src="./assets/images/halloumi-panini.jpg" alt="Halloumi panini" loading="lazy" />
-              <img src="./assets/images/roast-beef-focaccia.jpg" alt="Roast beef focaccia" loading="lazy" />
             </div>
           </div>
         </article>
@@ -1045,7 +1253,7 @@
           <div class="slider-group">
             <div class="slider-head">
               <span id="lblSaasFee">Current / Typical Monthly App Fee</span>
-              <span class="slider-val" id="valSaasFee">$59 / mo</span>
+              <span class="slider-val ltr-num" id="valSaasFee">$59 / mo</span>
             </div>
             <input type="range" id="rangeSaasFee" min="25" max="120" step="1" value="59" />
           </div>
@@ -1134,8 +1342,8 @@
       <div class="payment-banner reveal-block">
         <span><strong id="payMethodsLabel">Accepted worldwide:</strong> <span id="payNoteText"></span></span>
         <div class="direct-links">
-          <a href="mailto:sales@themenulink.net">sales@themenulink.net</a>
-          <a href="tel:+201270006499">+20 127 000 6499</a>
+          <a href="mailto:sales@themenulink.net" class="ltr-num">sales@themenulink.net</a>
+          <a href="tel:+201270006499" class="ltr-num">+20 127 000 6499</a>
         </div>
       </div>
     </div>
@@ -1150,8 +1358,8 @@
       <div class="footer-links">
         <a href="./demo/index.html" id="footerDemoLink">Sample Menu</a>
         <a href="./contact.html" id="footerContactLink">Contact Us</a>
-        <a href="mailto:sales@themenulink.net">sales@themenulink.net</a>
-        <a href="tel:+201270006499">+20 127 000 6499</a>
+        <a href="mailto:sales@themenulink.net" class="ltr-num">sales@themenulink.net</a>
+        <a href="tel:+201270006499" class="ltr-num">+20 127 000 6499</a>
       </div>
     </div>
   </footer>
@@ -1204,6 +1412,12 @@
           chEmail: "Email Ticket",
           chViewOnly: "View-Only",
           phoneOpenLink: "Open fullscreen",
+          flowKicker: "What Arrives at Your Counter",
+          flowTitle: "Zero app downloads. One clean ticket in three seconds.",
+          flowSub: "Guests scan your table tent, tap real dish photos in English or Arabic, and dispatch an itemized ticket—or browse in pure View-Only mode.",
+          f1Title: "Opens directly in Safari or Chrome in under 1 second—no 15 MB PDF zoom.",
+          f2Title: "Switches instantly between English (LTR) and Arabic (RTL) with local currency.",
+          f3Title: "Routes orders straight to WhatsApp, SMS text, or Email with 0% commission.",
           venuesKicker: "Built for Real Counter Service",
           venuesTitle: "Appetizing photography, clean typography, and zero app friction.",
           venuesSub: "Works in any country—choose WhatsApp, SMS text, Email tickets, or pure View-Only mode.",
@@ -1269,99 +1483,105 @@
         },
         ar: {
           navBrand: "MenuLink",
-          navStudio: "الاستوديو الحي",
-          navVenues: "القطاعات",
-          navSavings: "التوفير",
+          navStudio: "جرّب المينيو",
+          navVenues: "الأماكن",
+          navSavings: "هتوفر كام؟",
           navPricing: "الأسعار",
-          navContact: "تواصل معنا",
-          navDemoBtn: "الديمو الكامل",
+          navContact: "كلمنا",
+          navDemoBtn: "شوف الديمو",
           langBtn: "EN",
-          heroEyebrow: "استوديو قوائم الطعام الرقمية",
-          heroTitle: "استبدل ملفات الـ PDF البطيئة بمينيو QR مخصص لهويتك بدون اشتراك شهري.",
-          heroSub: "يمسح الضيف كود الطاولة، يتصفح صور الأطباق الحقيقية بالإنجليزية أو العربية في أقل من ثانية، ويرسل الطلب عبر واتساب أو SMS أو الإيميل — أو يتصفح للعرض فقط.",
-          heroContactCta: "اطلب معاينة مجانية خلال 24 ساعة",
-          heroWaCta: "واتساب (+20 127 000 6499)",
-          mLoadLbl: "سرعة الفتح على الجوال",
-          mFeeLbl: "إيجار شهري متكرر",
+          heroEyebrow: "استوديو قوائم QR للمطاعم والكافيهات",
+          heroTitle: "سيبك من ملفات الـ PDF البطيئة — اعمل مينيو QR باسم مكانك ومن غير اشتراك شهري.",
+          heroSub: "الضيف يمسح الكود من على الترابيزة، يشوف صور الأكل والمشروبات في أقل من ثانية، ويطلب على واتساب أو SMS أو الإيميل — أو يتصفح للعرض بس، ومن غير أي مصاريف شهرية.",
+          heroContactCta: "اطلب معاينة مجانية في 24 ساعة",
+          heroWaCta: "واتساب (\u2066+20 127 000 6499\u2069)",
+          mLoadLbl: "سرعة الفتح على الموبايل",
+          mFeeLbl: "اشتراك شهري",
           mCommLbl: "عمولة على الطلبات",
-          custTitle: "جرّب اسم مكانك وألوانك داخل المينيو الحي",
-          custLive: "معاينة حية",
+          custTitle: "جرّب اسم مكانك وألوانك جوه المينيو دلوقتي",
+          custLive: "معاينة مباشرة",
           lblVenueInput: "اسم المكان",
           venuePh: "مثال: مخبز الأرز",
-          lblThemePick: "لوحة الألوان",
-          thCopper: "نحاسي دافئ",
-          thMatcha: "ماتشا وكتان",
-          thMidnight: "بيسترو ليلي",
+          lblThemePick: "ألوان المكان",
+          thCopper: "نحاسي دافي",
+          thMatcha: "ماتشا هادي",
+          thMidnight: "كلاسيك ليلي",
           lblCurrPick: "العملة",
           lblIframeLang: "لغة المينيو",
           lblOrderChannel: "طريقة الطلب",
           chWhatsapp: "واتساب",
           chSms: "رسالة SMS",
-          chEmail: "تذكرة إيميل",
-          chViewOnly: "عرض فقط",
-          phoneOpenLink: "شاشة كاملة",
-          venuesKicker: "مصمم لخدمة العملاء في كل مكان",
-          venuesTitle: "صور حقيقية، خطوط مقروءة، وبدون تحميل تطبيقات.",
-          venuesSub: "يناسب أي دولة — اختر الطلب عبر واتساب، رسائل SMS، الإيميل، أو وضع العرض فقط.",
-          v1Title: "مقاهي القهوة المختصة",
-          v1Desc: "أبرز نكهات التحميص وخيارات الحليب والمشروبات الباردة مع طلب عبر واتساب أو SMS أو للعرض فقط.",
+          chEmail: "إيميل",
+          chViewOnly: "عرض بس",
+          phoneOpenLink: "افتح الشاشة كاملة",
+          flowKicker: "اللي بيوصل للكاشير",
+          flowTitle: "من غير تحميل أبلكيشن. تذكرة طلب جاهزة في 3 ثواني.",
+          flowSub: "الضيف يمسح الكود، يختار من صور الأطباق بالعربي أو الإنجليزي، ويبعت الطلب متظبط للكاشير — أو يتصفح للعرض بس.",
+          f1Title: "بيفتح على سفاري أو كروم في أقل من ثانية — من غير ما الضيف يزوم في ملف PDF تقيل.",
+          f2Title: "بيقلب بين العربي والإنجليزي بضغطة واحدة ومعاه عملة بلدك.",
+          f3Title: "الطلبات بتوصلك على واتساب أو SMS أو الإيميل بعمولة 0%.",
+          venuesKicker: "معمول لشغل الكاشير والترابيزات",
+          venuesTitle: "صور تفتح النفس، خط واضح، ومن غير وجع دماغ الأبلكيشنز.",
+          venuesSub: "شغال في أي مكان — اختار الطلب على واتساب، رسائل SMS، الإيميل، أو خليه للعرض بس.",
+          v1Title: "كافيهات القهوة المختصة",
+          v1Desc: "اعرض أنواع القهوة وإضافات اللبن والمشروبات الساقعة مع طلب سريع من الترابيزة على واتساب أو SMS، أو للعرض بس.",
           v2Title: "المخابز والحلويات",
-          v2Desc: "اعرض المخبوزات الطازجة بالصور والوسوم الغذائية مع حجز مسبق للاستلام عبر SMS أو واتساب أو البريد.",
+          v2Desc: "ورّي زباينك المخبوزات الطازة بالصور والمكونات مع حجز استلام سريع قبل ما الصنف يخلص.",
           v3Title: "المطاعم والفود تركس",
-          v3Desc: "حوّل طوابير الانتظار إلى طلبات منظمة يرسلها العميل في ثوانٍ عبر SMS أو واتساب أو البريد.",
-          savKicker: "توقف عن دفع إيجار شهري لقائمتك",
-          savTitle: "احسب كم توفر خلال 3 سنوات مقارنة بالمنصات الشهرية.",
-          savSub: "يعمل MenuLink بكود ثابت خفيف فائق السرعة — تدفع مرة واحدة وتمتلكه.",
+          v3Desc: "بدل الزحمة قدام الكاشير، الزبون يختار طلبه في ثواني ويبعتلك تذكرة واضحة على واتساب أو SMS أو الإيميل.",
+          savKicker: "كفاية إيجار شهري للمينيو بتاعك",
+          savTitle: "احسب هتوفر كام في 3 سنين بدل الاشتراكات الشهرية.",
+          savSub: "MenuLink شغال بكود خفيف وسريع جداً — بتدفع مرة واحدة ويبقى بتاعك على طول.",
           lblSaasFee: "الاشتراك الشهري المعتاد للمنصات",
           lblLocCount: "عدد الفروع",
-          lbl3YrSaas: "تكلفة 3 سنوات اشتراك",
+          lbl3YrSaas: "تكلفة 3 سنين اشتراك",
           lblMenuLinkCost: "MenuLink Pro (مرة واحدة)",
-          lblNetSavings: "صافي التوفير في 3 سنوات",
+          lblNetSavings: "اللي هتوفره في 3 سنين",
           thFeature: "الميزة",
           thPdf: "ملف PDF / صور",
           thSaas: "منصات الاشتراك الشهري",
           thMenuLink: "MenuLink",
           compRows: [
-            ["سرعة الفتح على الجوال", "تحميل بطيء 5–15 ميجا", "صفحات ثقيلة", "أقل من ثانية واحدة"],
-            ["التكلفة السنوية", "مجاني لكن تعديله صعب", "$468 – $948 سنوياً", "$79 – $149 مرة واحدة"],
-            ["مرونة الطلب", "غير متوفرة", "غالباً بباقات أغلى", "واتساب، SMS، إيميل، أو عرض فقط (عمولة 0%)"],
-            ["عربي RTL + إنجليزي", "يتطلب ملفين منفصلين", "تكلفة إضافية", "تبديل فوري بضغطة واحدة"],
-            ["كارت QR للطباعة", "تصميم يدوي", "علامة مائية أحياناً", "جاهز للطباعة تلقائياً"]
+            ["السرعة على الموبايل", "بطيء (5–15 ميجا تحميل)", "صفحات تقيلة", "أقل من ثانية"],
+            ["التكلفة في السنة", "مجاني بس تعديله متعب", "$468 – $948 في السنة", "$79 – $149 مرة واحدة"],
+            ["طرق الطلب", "مفيش", "غالباً في الباقات الأغلى", "واتساب، SMS، إيميل، أو عرض بس (عمولة 0%)"],
+            ["عربي وإنجليزي", "محتاج ملفين منفصلين", "إضافة بفلوس زيادة", "تبديل فوري بضغطة واحدة"],
+            ["كارت QR للطباعة", "تصميم يدوي", "غالباً عليه لوجو المنصة", "جاهز للطباعة على طول"]
           ],
-          priceKicker: "أسعار واضحة — دفعة واحدة",
-          priceTitle: "جرّب معاينة مكانك أونلاين أولاً. ادفع فقط عند الرضا التام.",
-          priceSub: "أرسل لنا صورة أو رابط المينيو الحالي، ونجهز لك نسخة حية باسم مكانك خلال 24 ساعة.",
+          priceKicker: "أسعار واضحة — بتدفع مرة واحدة",
+          priceTitle: "شوف المعاينة باسم مكانك الأول. ادفع بس لما تعجبك.",
+          priceSub: "ابعتلنا لينك أو صورة المينيو الحالي، وهنجهزلك نسخة شغالة باسم مكانك خلال 24 ساعة.",
           p1Name: "باقة Starter",
           p1Price: "$79",
-          p1Note: "دفعة واحدة · بدون اشتراك شهري",
+          p1Note: "تدفع مرة واحدة · مفيش اشتراك شهري",
           p1List: [
-            "حتى 25 صنفاً مع بحث وتصنيفات فورية",
+            "لحد 25 صنف مع بحث وتصنيفات سريعة",
             "عملة بلدك ($, £, €, AED, SAR)",
-            "طلب مرن: واتساب، SMS، إيميل، أو عرض فقط",
-            "كارت QR جاهز للطباعة على الطاولات",
-            "تعديلات مجانية للأسعار لمدة 14 يوماً"
+            "طلب مرن: واتساب، SMS، إيميل، أو عرض بس",
+            "كارت QR جاهز للطباعة على الترابيزات",
+            "تعديلات مجانية للأسعار لمدة 14 يوم"
           ],
           bookStarterEmailBtn: "اطلب معاينة Starter",
-          bookStarterWaBtn: "احجز عبر واتساب",
-          p2Name: "باقة Pro ثنائية اللغة",
+          bookStarterWaBtn: "احجز على واتساب",
+          p2Name: "باقة Pro عربي وإنجليزي",
           p2Tag: "الأكثر طلباً",
           p2Price: "$149",
-          p2Note: "دفعة واحدة · ألوان البراند والصور",
+          p2Note: "تدفع مرة واحدة · بألوانك وصورك",
           p2List: [
-            "أصناف وتصنيفات ووسوم غذائية غير محدودة",
-            "تبديل فوري بين العربية RTL والإنجليزية LTR",
-            "خيارات داخل المكان + استلام + توصيل",
-            "عرض بصور حقيقية وهوية مخصصة لمكانك",
-            "تعديلات وعروض مجانية لمدة 30 يوماً"
+            "أصناف وتصنيفات ووسوم أكل من غير حدود",
+            "تبديل فوري بين العربي والإنجليزي",
+            "خيارات جوه المكان + استلام + دليفري",
+            "كروت صور حقيقية وتصميم على هوية مكانك",
+            "تعديلات وعروض مجانية لمدة 30 يوم"
           ],
           bookProEmailBtn: "اطلب معاينة Pro",
-          bookProWaBtn: "احجز عبر واتساب",
-          payMethodsLabel: "طرق الدفع العالمية:",
-          footerDemoLink: "نموذج القائمة",
-          footerContactLink: "تواصل معنا",
-          waPreview: "أهلاً، أرغب في معاينة مجانية لمينيو QR لمكاني خلال 24 ساعة (اسم المكان: )",
-          waStarter: "أهلاً، أرغب في حجز باقة Starter ($79 دفعة واحدة).",
-          waPro: "أهلاً، أرغب في حجز باقة Pro ثنائية اللغة ($149 دفعة واحدة)."
+          bookProWaBtn: "احجز على واتساب",
+          payMethodsLabel: "طرق الدفع المتاحة:",
+          footerDemoLink: "شوف الديمو",
+          footerContactLink: "كلمنا",
+          waPreview: "أهلاً، عايز معاينة مجانية لمينيو QR لمكاني خلال 24 ساعة (اسم المكان: )",
+          waStarter: "أهلاً، عايز أحجز باقة Starter ($79 مرة واحدة).",
+          waPro: "أهلاً، عايز أحجز باقة Pro عربي وإنجليزي ($149 مرة واحدة)."
         }
       };
 
@@ -1391,6 +1611,7 @@
           "heroEyebrow", "heroTitle", "heroSub", "heroContactCta", "heroWaCta",
           "mLoadLbl", "mFeeLbl", "mCommLbl", "custTitle", "custLive", "lblVenueInput", "lblThemePick",
           "thCopper", "thMatcha", "thMidnight", "lblCurrPick", "lblIframeLang", "lblOrderChannel", "chWhatsapp", "chSms", "chEmail", "chViewOnly", "phoneOpenLink",
+          "flowKicker", "flowTitle", "flowSub", "f1Title", "f2Title", "f3Title",
           "venuesKicker", "venuesTitle", "venuesSub", "v1Title", "v1Desc", "v2Title", "v2Desc", "v3Title", "v3Desc",
           "savKicker", "savTitle", "savSub", "lblSaasFee", "lblLocCount", "lbl3YrSaas", "lblMenuLinkCost", "lblNetSavings",
           "thFeature", "thPdf", "thSaas", "thMenuLink",
@@ -1505,91 +1726,107 @@
       document.getElementById("bookStarterWaBtn").addEventListener("click", () => openWhatsApp("waStarter"));
       document.getElementById("bookProWaBtn").addEventListener("click", () => openWhatsApp("waPro"));
 
-      // Anime.js Entrance Choreography, Magnetic Buttons, Scroll Reveals & 3D Frame Tilt
+      // Scroll Progress Bar & Navbar Elevation
+      const progressEl = document.getElementById("scrollProgress");
+      const mainNav = document.getElementById("mainNav");
+      function updateScrollUI() {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+        if (progressEl) progressEl.style.transform = `scaleX(${pct})`;
+        if (mainNav) mainNav.classList.toggle("scrolled", window.scrollY > 18);
+      }
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Glitch-Free Entrance Choreography, CSS Scroll Reveals & Lerp 3D Phone Tilt
       function initAnimations() {
-        if (reducedMotion || typeof window.anime !== "function") return;
+        if (reducedMotion) return;
 
-        // Draw Nav SVG emblem paths
-        const logoPaths = document.querySelectorAll("#navLogoSvg .logo-draw");
-        logoPaths.forEach((p) => {
-          const len = p.getTotalLength();
-          p.style.strokeDasharray = len;
-          p.style.strokeDashoffset = len;
-        });
-
-        const tl = window.anime.timeline({ easing: "easeOutExpo" });
-        tl.add({
-          targets: "#navLogoSvg .logo-draw",
-          strokeDashoffset: [window.anime.setDashoffset, 0],
-          duration: 750,
-          delay: window.anime.stagger(65)
-        }).add({
-          targets: ".hero-anim",
-          translateY: [22, 0],
-          opacity: [0, 1],
-          duration: 620,
-          delay: window.anime.stagger(80)
-        }, "-=500").add({
-          targets: "#phoneFrame",
-          translateY: [28, 0],
-          opacity: [0, 1],
-          duration: 680
-        }, "-=520");
-
-        // Scroll reveals via IntersectionObserver
+        // Safe CSS-driven Scroll Reveals (never trapped at opacity 0)
         const revealEls = document.querySelectorAll(".reveal-block, .reveal-card");
-        revealEls.forEach((el) => { el.style.opacity = "0"; });
-        const obs = new IntersectionObserver((entries) => {
-          const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target);
-          if (visible.length) {
-            window.anime({
-              targets: visible,
-              translateY: [22, 0],
-              opacity: [0, 1],
-              duration: 560,
-              delay: window.anime.stagger(75),
-              easing: "easeOutCubic"
+        if ("IntersectionObserver" in window) {
+          revealEls.forEach((el) => el.classList.add("reveal-ready"));
+          const obs = new IntersectionObserver((entries) => {
+            let staggerIdx = 0;
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const delay = Math.min(staggerIdx * 70, 280);
+                entry.target.style.transitionDelay = `${delay}ms`;
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+                staggerIdx++;
+              }
             });
-            visible.forEach((el) => obs.unobserve(el));
-          }
-        }, { threshold: 0.14 });
-        revealEls.forEach((el) => obs.observe(el));
+          }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+          revealEls.forEach((el) => obs.observe(el));
+        }
 
-        // Magnetic micro-spring on primary CTAs (desktop pointer)
-        if (window.matchMedia("(pointer: fine)").matches) {
-          document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-            btn.addEventListener("mousemove", (e) => {
-              const r = btn.getBoundingClientRect();
-              const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
-              const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
-              window.anime.remove(btn);
-              window.anime({ targets: btn, translateX: dx, translateY: dy, duration: 180, easing: "easeOutQuad" });
-            });
-            btn.addEventListener("mouseleave", () => {
-              window.anime.remove(btn);
-              window.anime({ targets: btn, translateX: 0, translateY: 0, duration: 360, easing: "easeOutElastic(1, .6)" });
-            });
+        // Hero & Logo Entrance via Anime.js (if available)
+        if (typeof window.anime === "function") {
+          const logoPaths = document.querySelectorAll("#navLogoSvg .logo-draw");
+          logoPaths.forEach((p) => {
+            const len = p.getTotalLength();
+            p.style.strokeDasharray = len;
+            p.style.strokeDashoffset = len;
           });
 
-          // Subtle 3D cursor tilt on phone frame
+          const tl = window.anime.timeline({ easing: "easeOutExpo" });
+          tl.add({
+            targets: "#navLogoSvg .logo-draw",
+            strokeDashoffset: [window.anime.setDashoffset, 0],
+            duration: 750,
+            delay: window.anime.stagger(65)
+          }).add({
+            targets: ".hero-anim",
+            translateY: [20, 0],
+            opacity: [0, 1],
+            duration: 640,
+            delay: window.anime.stagger(75)
+          }, "-=520").add({
+            targets: "#phoneFrame",
+            translateY: [24, 0],
+            opacity: [0, 1],
+            duration: 700
+          }, "-=540");
+        }
+
+        // Smooth 60fps Lerp 3D Tilt on Phone Frame (zero jitter)
+        if (window.matchMedia("(pointer: fine)").matches) {
           const phoneStage = document.querySelector(".phone-stage");
           const phoneFrame = document.getElementById("phoneFrame");
-          phoneStage.addEventListener("mousemove", (e) => {
-            const r = phoneStage.getBoundingClientRect();
-            const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
-            const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
-            window.anime.remove(phoneFrame);
-            window.anime({ targets: phoneFrame, rotateY: ry, rotateX: rx, duration: 240, easing: "easeOutQuad" });
-          });
-          phoneStage.addEventListener("mouseleave", () => {
-            window.anime.remove(phoneFrame);
-            window.anime({ targets: phoneFrame, rotateY: 0, rotateX: 0, duration: 500, easing: "easeOutElastic(1, .7)" });
-          });
+          if (phoneStage && phoneFrame) {
+            let targetRx = 0, targetRy = 0, curRx = 0, curRy = 0, rafId = null;
+            function tickTilt() {
+              curRx += (targetRx - curRx) * 0.12;
+              curRy += (targetRy - curRy) * 0.12;
+              phoneFrame.style.transform = `rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+              if (Math.abs(targetRx - curRx) > 0.02 || Math.abs(targetRy - curRy) > 0.02) {
+                rafId = requestAnimationFrame(tickTilt);
+              } else {
+                rafId = null;
+              }
+            }
+            phoneStage.addEventListener("mousemove", (e) => {
+              const r = phoneStage.getBoundingClientRect();
+              targetRy = ((e.clientX - r.left) / r.width - 0.5) * 7;
+              targetRx = ((e.clientY - r.top) / r.height - 0.5) * -5.5;
+              if (!rafId) rafId = requestAnimationFrame(tickTilt);
+            });
+            phoneStage.addEventListener("mouseleave", () => {
+              targetRx = 0;
+              targetRy = 0;
+              if (!rafId) rafId = requestAnimationFrame(tickTilt);
+            });
+          }
         }
       }
 
       render();
-      window.addEventListener("load", initAnimations);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAnimations);
+      } else {
+        initAnimations();
+      }
     })();
   </script>
 </body>
