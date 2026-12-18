@@ -467,6 +467,7 @@
   <script>
     (function () {
       const TARGET_EMAIL = "sales@themenulink.net";
+      const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/df9a2585a2f787ef423701e3d2e47888";
       const TARGET_WHATSAPP = "201270006499";
       const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let lang = "en";
@@ -586,7 +587,7 @@
         fallbackActions.style.display = "none";
 
         try {
-          const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+          const res = await fetch(FORMSUBMIT_ENDPOINT, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
