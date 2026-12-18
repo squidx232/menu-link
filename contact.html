@@ -413,18 +413,18 @@
           <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="senderName" id="lblName">Your Name *</label>
-              <input type="text" id="senderName" name="name" class="form-control" required placeholder="Alex Morgan" />
+              <input type="text" id="senderName" name="name" class="form-control" required placeholder="Alex Morgan" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" />
             </div>
             <div class="form-group">
               <label class="form-label" for="senderEmail" id="lblEmail">Your Email *</label>
-              <input type="email" id="senderEmail" name="email" class="form-control" required placeholder="owner@yourcafe.com" />
+              <input type="email" id="senderEmail" name="email" class="form-control" required placeholder="owner@yourcafe.com" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" />
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="venueName" id="lblVenue">Cafe / Venue Name</label>
-              <input type="text" id="venueName" name="venue" class="form-control" placeholder="e.g., Roast & Crumb" />
+              <input type="text" id="venueName" name="venue" class="form-control" placeholder="e.g., Roast & Crumb" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" />
             </div>
             <div class="form-group">
               <label class="form-label" for="planSelect" id="lblPlan">Package / Request</label>
@@ -439,7 +439,7 @@
 
           <div class="form-group">
             <label class="form-label" for="messageBody" id="lblMessage">Menu Link or Message *</label>
-            <textarea id="messageBody" name="message" class="form-control" required placeholder="Paste a link to your current PDF/website menu, your WhatsApp order number, or any questions..."></textarea>
+            <textarea id="messageBody" name="message" class="form-control" required placeholder="Paste a link to your current PDF/website menu, your WhatsApp order number, or any questions..." data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
           </div>
 
           <button type="submit" class="submit-btn" id="submitBtn">Send Email to MenuLink</button>
@@ -492,6 +492,7 @@
           submitBtn: "Send Email to MenuLink",
           sendingBtn: "Sending...",
           successMsg: "Message sent straight to sales@themenulink.net. We will reply shortly.",
+          activationMsg: "One-time FormSubmit activation sent to sales@themenulink.net — click Activate Form in your inbox once, then future messages deliver automatically.",
           errorMsg: "Direct web submit could not reach the server right now. Use one-click Email App or WhatsApp below:",
           mailtoBtn: "Open in Email App",
           waBtn: "Send via WhatsApp"
@@ -516,6 +517,7 @@
           submitBtn: "إرسال البريد إلى MenuLink",
           sendingBtn: "جاري الإرسال...",
           successMsg: "تم إرسال رسالتك مباشرة إلى sales@themenulink.net وسنرد عليك قريباً.",
+          activationMsg: "تم إرسال رابط التفعيل لمرة واحدة إلى sales@themenulink.net — اضغط Activate Form من بريدك لتصل جميع الرسائل تلقائياً.",
           errorMsg: "تعذر الإرسال التلقائي حالياً. يمكنك الإرسال فوراً عبر تطبيق البريد أو واتساب:",
           mailtoBtn: "فتح تطبيق البريد",
           waBtn: "إرسال عبر واتساب"
@@ -606,6 +608,12 @@
           if (!res.ok) throw new Error("HTTP " + res.status);
           const data = await res.json();
           if (data.success === false || data.success === "false") {
+            if (data.message && /activat/i.test(data.message)) {
+              feedbackPanel.className = "feedback-panel error";
+              feedbackText.textContent = COPY[lang].activationMsg;
+              fallbackActions.style.display = "flex";
+              return;
+            }
             throw new Error(data.message || "Submit rejected");
           }
 
