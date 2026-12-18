@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — MenuLink</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #120F0D;
+      --paper: #FBF8F3;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EAE0;
+      --ink: #120F0D;
+      --muted: #6B635B;
+      --border: #E5DDD2;
+      --copper: #C8501A;
+      --copper-bright: #D95D24;
+      --copper-soft: #F7E8DF;
+      --wa: #1C5C3D;
+      --wa-dark: #15472F;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.lang-ar {
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .nav {
+      background: var(--espresso);
+      color: #FBF8F3;
+      border-bottom: 1px solid #2C2520;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      gap: 12px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Instrument Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: 1.45rem;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      border: 1px solid #3A312B;
+      background: transparent;
+      color: #FBF8F3;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.accent {
+      background: var(--copper-bright);
+      border-color: var(--copper-bright);
+    }
+
+    .main-wrap {
+      padding: 46px 0 64px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 840px) {
+      .contact-grid {
+        grid-template-columns: 0.92fr 1.08fr;
+        gap: 38px;
+      }
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--copper);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .page-title {
+      font-family: 'Instrument Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: clamp(2rem, 3.8vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 12px;
+    }
+
+    .page-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+    }
+
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .studio-photo {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .studio-details {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .detail-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .detail-lbl {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .detail-val:hover {
+      color: var(--copper);
+      text-decoration: underline;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--wa);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    /* Form Card */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(18, 15, 13, 0.05);
+    }
+
+    .form-card-title {
+      font-family: 'Instrument Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .form-card-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--copper);
+      background: #FFFFFF;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--espresso);
+      color: #FBF8F3;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--copper);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .feedback-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+    }
+
+    .feedback-panel.success {
+      display: block;
+      background: #E8F5EE;
+      border: 1px solid #B7E1CA;
+      color: #15472F;
+    }
+
+    .feedback-panel.error {
+      display: block;
+      background: var(--copper-soft);
+      border: 1px solid #E5B9A3;
+      color: #6E3012;
+    }
+
+    .fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .fallback-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .footer-wrap {
+      background: var(--espresso);
+      color: #FBF8F3;
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: #B8AEA3;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand-lockup">
+        <img src="./assets/brand/logo.svg" alt="MenuLink" width="32" height="32" />
+        <span class="brand-wordmark">MenuLink</span>
+      </a>
+      <div class="nav-actions">
+        <a href="./index.html" class="nav-btn" id="navHome">Home</a>
+        <a href="./demo/index.html" class="nav-btn accent" id="navDemo">Live Demo</a>
+        <button type="button" class="nav-btn" id="langBtn">عربي</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <div class="container contact-grid">
+      <div class="anim-in">
+        <span class="kicker" id="kicker">Direct Studio Desk</span>
+        <h1 class="page-title" id="pageTitle">Send us your current menu. Get a live preview in 24 hours.</h1>
+        <p class="page-sub" id="pageSub">
+          Whether you want a free 24-hour preview for your coffee shop, bakery, or food truck, or you are ready to launch Starter ($79) or Pro ($149), message us directly below.
+        </p>
+
+        <div class="studio-card">
+          <img src="./assets/images/coffee-pour.jpg" alt="Specialty pour-over coffee brewing" class="studio-photo" />
+          <div class="studio-details">
+            <div class="detail-row">
+              <span class="detail-lbl" id="lblEmailDirect">Direct Email</span>
+              <a href="mailto:menu.link.sales@gmail.com" class="detail-val">menu.link.sales@gmail.com</a>
+            </div>
+            <div class="detail-row">
+              <span class="detail-lbl" id="lblPhoneDirect">Phone &amp; WhatsApp</span>
+              <a href="tel:+201270006499" class="detail-val">+20 127 000 6499</a>
+            </div>
+            <a href="https://wa.me/201270006499?text=Hi%2C%20I%27d%20like%20a%20free%2024h%20QR%20menu%20preview%20for%20my%20venue." target="_blank" rel="noopener" class="btn-wa" id="directWaBtn">
+              Message on WhatsApp (+20 127 000 6499)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card anim-in">
+        <h2 class="form-card-title" id="formTitle">Send an Email Directly</h2>
+        <p class="form-card-sub" id="formSub">Sends straight to menu.link.sales@gmail.com — we reply within a few hours.</p>
+
+        <form id="contactForm">
+          <input type="text" name="_honey" id="honeyField" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="senderName" id="lblName">Your Name *</label>
+              <input type="text" id="senderName" name="name" class="form-control" required placeholder="Alex Morgan" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="senderEmail" id="lblEmail">Your Email *</label>
+              <input type="email" id="senderEmail" name="email" class="form-control" required placeholder="owner@yourcafe.com" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="venueName" id="lblVenue">Cafe / Venue Name</label>
+              <input type="text" id="venueName" name="venue" class="form-control" placeholder="e.g., Roast & Crumb" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="planSelect" id="lblPlan">Package / Request</label>
+              <select id="planSelect" name="plan" class="form-control">
+                <option value="Free 24h Live Preview">Free 24h Live Preview</option>
+                <option value="Starter ($79 One-Time)">Starter ($79 One-Time)</option>
+                <option value="Pro Bilingual ($149 One-Time)">Pro Bilingual ($149 One-Time)</option>
+                <option value="Multi-Location / Custom">Multi-Location / Custom</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="messageBody" id="lblMessage">Menu Link or Message *</label>
+            <textarea id="messageBody" name="message" class="form-control" required placeholder="Paste a link to your current PDF/website menu, your WhatsApp order number, or any questions..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">Send Email to MenuLink</button>
+        </form>
+
+        <div class="feedback-panel" id="feedbackPanel">
+          <div id="feedbackText"></div>
+          <div class="fallback-actions" id="fallbackActions" style="display: none;">
+            <a href="#" id="mailtoFallbackBtn" class="fallback-btn">Open in Email App</a>
+            <a href="#" id="waFallbackBtn" target="_blank" rel="noopener" class="fallback-btn">Send via WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-wrap">
+    <div class="container footer-inner">
+      <span>MenuLink — themenulink.net</span>
+      <span>menu.link.sales@gmail.com · +20 127 000 6499</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <script>
+    (function () {
+      const TARGET_EMAIL = "menu.link.sales@gmail.com";
+      const TARGET_WHATSAPP = "201270006499";
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let lang = "en";
+
+      const COPY = {
+        en: {
+          navHome: "Home",
+          navDemo: "Live Demo",
+          langBtn: "عربي",
+          kicker: "Direct Studio Desk",
+          pageTitle: "Send us your current menu. Get a live preview in 24 hours.",
+          pageSub: "Whether you want a free 24-hour preview for your coffee shop, bakery, or food truck, or you are ready to launch Starter ($79) or Pro ($149), message us directly below.",
+          lblEmailDirect: "Direct Email",
+          lblPhoneDirect: "Phone & WhatsApp",
+          directWaBtn: "Message on WhatsApp (+20 127 000 6499)",
+          formTitle: "Send an Email Directly",
+          formSub: "Sends straight to menu.link.sales@gmail.com — we reply within a few hours.",
+          lblName: "Your Name *",
+          lblEmail: "Your Email *",
+          lblVenue: "Cafe / Venue Name",
+          lblPlan: "Package / Request",
+          lblMessage: "Menu Link or Message *",
+          submitBtn: "Send Email to MenuLink",
+          sendingBtn: "Sending...",
+          successMsg: "Message sent straight to menu.link.sales@gmail.com. We will reply shortly.",
+          errorMsg: "Direct web submit could not reach the server right now. Use one-click Email App or WhatsApp below:",
+          mailtoBtn: "Open in Email App",
+          waBtn: "Send via WhatsApp"
+        },
+        ar: {
+          navHome: "الرئيسية",
+          navDemo: "الديمو الحي",
+          langBtn: "EN",
+          kicker: "مكتب الاستوديو المباشر",
+          pageTitle: "أرسل لنا قائمتك الحالية واستلم معاينة حية خلال 24 ساعة.",
+          pageSub: "سواء أردت معاينة مجانية لمقهاك أو مخبزك، أو حجز باقة Starter ($79) أو Pro ($149)، راسلنا مباشرة من هنا.",
+          lblEmailDirect: "البريد المباشر",
+          lblPhoneDirect: "الهاتف والواتساب",
+          directWaBtn: "راسلنا على واتساب (+20 127 000 6499)",
+          formTitle: "إرسال رسالة بريد مباشر",
+          formSub: "تصل الرسالة مباشرة إلى menu.link.sales@gmail.com ونرد خلال ساعات.",
+          lblName: "الاسم الكامل *",
+          lblEmail: "بريدك الإلكتروني *",
+          lblVenue: "اسم المكان",
+          lblPlan: "الباقة المطلوبة",
+          lblMessage: "رابط المينيو الحالي أو رسالتك *",
+          submitBtn: "إرسال البريد إلى MenuLink",
+          sendingBtn: "جاري الإرسال...",
+          successMsg: "تم إرسال رسالتك مباشرة إلى menu.link.sales@gmail.com وسنرد عليك قريباً.",
+          errorMsg: "تعذر الإرسال التلقائي حالياً. يمكنك الإرسال فوراً عبر تطبيق البريد أو واتساب:",
+          mailtoBtn: "فتح تطبيق البريد",
+          waBtn: "إرسال عبر واتساب"
+        }
+      };
+
+      function render() {
+        const isAr = lang === "ar";
+        document.documentElement.lang = isAr ? "ar" : "en";
+        document.documentElement.dir = isAr ? "rtl" : "ltr";
+        document.body.classList.toggle("lang-ar", isAr);
+
+        const c = COPY[lang];
+        const ids = [
+          "navHome", "navDemo", "langBtn", "kicker", "pageTitle", "pageSub",
+          "lblEmailDirect", "lblPhoneDirect", "directWaBtn", "formTitle", "formSub",
+          "lblName", "lblEmail", "lblVenue", "lblPlan", "lblMessage", "submitBtn"
+        ];
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && c[id] !== undefined) el.textContent = c[id];
+        }
+        document.getElementById("mailtoFallbackBtn").textContent = c.mailtoBtn;
+        document.getElementById("waFallbackBtn").textContent = c.waBtn;
+      }
+
+      // Pre-select package from URL query ?plan=starter or ?plan=pro
+      const params = new URLSearchParams(window.location.search);
+      const planParam = (params.get("plan") || "").toLowerCase();
+      const planSelect = document.getElementById("planSelect");
+      if (planParam === "starter") planSelect.value = "Starter ($79 One-Time)";
+      else if (planParam === "pro") planSelect.value = "Pro Bilingual ($149 One-Time)";
+
+      document.getElementById("langBtn").addEventListener("click", () => {
+        lang = lang === "en" ? "ar" : "en";
+        render();
+      });
+
+      const form = document.getElementById("contactForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const feedbackPanel = document.getElementById("feedbackPanel");
+      const feedbackText = document.getElementById("feedbackText");
+      const fallbackActions = document.getElementById("fallbackActions");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (document.getElementById("honeyField").value) return;
+
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const venue = document.getElementById("venueName").value.trim();
+        const plan = planSelect.value;
+        const message = document.getElementById("messageBody").value.trim();
+
+        const subject = `MenuLink Inquiry: ${venue || name} (${plan})`;
+        const fullSummary = `Name: ${name}\nEmail: ${email}\nVenue: ${venue || "N/A"}\nPackage: ${plan}\n\n${message}`;
+
+        document.getElementById("mailtoFallbackBtn").href =
+          `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullSummary)}`;
+        document.getElementById("waFallbackBtn").href =
+          `https://wa.me/${TARGET_WHATSAPP}?text=${encodeURIComponent(fullSummary)}`;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = COPY[lang].sendingBtn;
+        feedbackPanel.className = "feedback-panel";
+        fallbackActions.style.display = "none";
+
+        try {
+          const res = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              email,
+              _replyto: email,
+              venue: venue || "Not provided",
+              plan,
+              message,
+              _subject: subject,
+              _template: "table",
+              _captcha: "false"
+            })
+          });
+
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (data.success === false || data.success === "false") {
+            throw new Error(data.message || "Submit rejected");
+          }
+
+          feedbackPanel.className = "feedback-panel success";
+          feedbackText.textContent = COPY[lang].successMsg;
+          form.reset();
+        } catch (err) {
+          feedbackPanel.className = "feedback-panel error";
+          feedbackText.textContent = COPY[lang].errorMsg;
+          fallbackActions.style.display = "flex";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = COPY[lang].submitBtn;
+          if (!reducedMotion && typeof window.anime === "function") {
+            window.anime({
+              targets: feedbackPanel,
+              translateY: [12, 0],
+              opacity: [0, 1],
+              duration: 340,
+              easing: "easeOutCubic"
+            });
+          }
+        }
+      });
+
+      render();
+      window.addEventListener("load", () => {
+        if (!reducedMotion && typeof window.anime === "function") {
+          window.anime({
+            targets: ".anim-in",
+            translateY: [20, 0],
+            opacity: [0, 1],
+            delay: window.anime.stagger(90),
+            duration: 560,
+            easing: "easeOutCubic"
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -4,17 +4,16 @@ Lightweight, bilingual (English / Arabic) QR menus with direct WhatsApp ordering
 
 ## Project Structure
 
-- `index.html` — Storefront landing page with an embedded interactive menu preview and one-time pricing (`$79 Starter` / `$149 Pro`).
-- `demo/index.html` — Mobile-first bilingual QR menu with live search, category tabs, cart drawer, Dine-in / Pickup / Delivery WhatsApp order builder, copy-order fallback, and printable table tent QR card (`?qr=1`).
+- `index.html` — Branded storefront with an interactive Live Venue Customizer Studio, SaaS savings calculator, real hospitality photography, and one-time pricing (`$79 Starter` / `$149 Pro`).
+- `demo/index.html` — Mobile-first bilingual QR menu with live search, category tabs, 3 live brand palettes, cart drawer, Dine-in / Pickup / Delivery WhatsApp order builder, copy-order fallback, and printable table tent QR card (`?qr=1`).
 - `demo/menu-data.js` — Single data file controlling brand details, currency, categories, menu items, dietary tags, and local photography.
+- `contact.html` — Direct Contact Us page submitting straight to `menu.link.sales@gmail.com` with email/WhatsApp fallbacks (`+20 127 000 6499`).
+- `assets/brand/` — Custom `MenuLink` logo and `Roast & Crumb` seal SVGs.
 - `assets/images/` — Verified Creative Commons food and coffee photography (`CREDITS.md`).
 - `CNAME` — Custom domain configuration for `themenulink.net`.
 
-## Live URLs (GitHub Pages)
+## Live URLs (`themenulink.net`)
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch** → `main` → `/ (root)` → **Save**.
-3. Under **Custom domain**, enter `themenulink.net` → **Save** and enable **Enforce HTTPS**.
-4. Live URLs:
-   - Storefront: `https://themenulink.net/`
-   - Live QR Menu Demo: `https://themenulink.net/demo/`
+- Storefront: `https://themenulink.net/`
+- Live QR Menu Demo: `https://themenulink.net/demo/`
+- Contact Us: `https://themenulink.net/contact.html`

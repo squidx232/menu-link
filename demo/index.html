@@ -1,26 +1,62 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="copper">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roast &amp; Crumb | MenuLink</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #F7F4EE;
-      --surface: #FFFDF9;
-      --surface-alt: #EFE9DF;
-      --ink: #181512;
+    :root,
+    html[data-theme="copper"] {
+      --bg: #FBF8F3;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EAE0;
+      --ink: #120F0D;
       --muted: #6B635B;
-      --border: #E4DDD2;
-      --accent: #8C3F19;
-      --accent-dark: #6E3012;
-      --accent-soft: #F3E6DF;
+      --border: #E5DDD2;
+      --accent: #C8501A;
+      --accent-dark: #9D3C11;
+      --accent-soft: #F7E8DF;
       --wa: #1C5C3D;
       --wa-dark: #15472F;
+      --bar-bg: #120F0D;
+      --bar-ink: #FBF8F3;
       --radius: 12px;
+    }
+
+    html[data-theme="matcha"] {
+      --bg: #F6F8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #E9EFE8;
+      --ink: #152820;
+      --muted: #566B60;
+      --border: #D9E4DC;
+      --accent: #2E6F4E;
+      --accent-dark: #21533A;
+      --accent-soft: #E3F0E9;
+      --wa: #1C5C3D;
+      --wa-dark: #15472F;
+      --bar-bg: #152820;
+      --bar-ink: #F6F8F5;
+    }
+
+    html[data-theme="midnight"] {
+      --bg: #111318;
+      --surface: #1B1E26;
+      --surface-alt: #242833;
+      --ink: #F4F1EA;
+      --muted: #A4A096;
+      --border: #2C313E;
+      --accent: #D8A24A;
+      --accent-dark: #BC8835;
+      --accent-soft: rgba(216, 162, 74, 0.16);
+      --wa: #267850;
+      --wa-dark: #1D5E3F;
+      --bar-bg: #D8A24A;
+      --bar-ink: #111318;
     }
 
     * {
@@ -36,14 +72,15 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
       line-height: 1.5;
       padding-bottom: 96px;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     body.lang-ar {
-      font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     button, input {
@@ -59,11 +96,11 @@
     /* Editorial Photo Hero */
     .hero-banner {
       position: relative;
-      min-height: 210px;
-      background-color: #231D18;
+      min-height: 224px;
+      background-color: #181310;
       background-size: cover;
       background-position: center;
-      color: #FFFDF9;
+      color: #FBF8F3;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -73,7 +110,7 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(24, 21, 18, 0.52) 0%, rgba(24, 21, 18, 0.82) 100%);
+      background: linear-gradient(180deg, rgba(18, 15, 13, 0.56) 0%, rgba(18, 15, 13, 0.86) 100%);
       pointer-events: none;
     }
 
@@ -90,13 +127,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
 
     .back-link {
       font-size: 0.8rem;
-      font-weight: 500;
-      color: rgba(255, 253, 249, 0.85);
+      font-weight: 600;
+      color: rgba(251, 248, 243, 0.88);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -104,7 +141,7 @@
     }
 
     .back-link:hover {
-      color: #FFFDF9;
+      color: #FFFFFF;
     }
 
     .hero-actions {
@@ -113,10 +150,10 @@
     }
 
     .glass-btn {
-      border: 1px solid rgba(255, 253, 249, 0.32);
-      background: rgba(24, 21, 18, 0.55);
+      border: 1px solid rgba(251, 248, 243, 0.32);
+      background: rgba(18, 15, 13, 0.58);
       backdrop-filter: blur(6px);
-      color: #FFFDF9;
+      color: #FBF8F3;
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 0.78rem;
@@ -128,20 +165,35 @@
     }
 
     .glass-btn:hover {
-      background: rgba(24, 21, 18, 0.8);
+      background: rgba(18, 15, 13, 0.85);
+    }
+
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .venue-seal {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      background: #FBF8F3;
     }
 
     .brand-name {
-      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
-      font-size: clamp(1.75rem, 4vw, 2.35rem);
-      font-weight: 600;
-      line-height: 1.15;
+      font-family: 'Instrument Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: clamp(1.85rem, 4.2vw, 2.55rem);
+      font-weight: 400;
+      line-height: 1.1;
       letter-spacing: -0.01em;
     }
 
     .brand-tagline {
-      font-size: 0.92rem;
-      color: rgba(255, 253, 249, 0.88);
+      font-size: 0.9rem;
+      color: rgba(251, 248, 243, 0.88);
       margin-top: 4px;
     }
 
@@ -149,7 +201,7 @@
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -162,7 +214,7 @@
 
     .roast-note {
       color: var(--accent);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     /* Sticky Filter Bar */
@@ -170,8 +222,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(247, 244, 238, 0.95);
-      backdrop-filter: blur(8px);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
     }
@@ -198,7 +249,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -223,28 +274,32 @@
       color: var(--muted);
       border-radius: 999px;
       padding: 6px 14px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .cat-pill.active {
-      background: var(--ink);
-      color: var(--surface);
-      border-color: var(--ink);
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    html[data-theme="midnight"] .cat-pill.active {
+      color: #111318;
     }
 
     /* Menu List */
     .menu-main {
-      padding: 18px 0 12px;
+      padding: 16px 0 12px;
     }
 
     .section-title {
-      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin: 24px 0 12px;
+      font-family: 'Instrument Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: 1.48rem;
+      font-weight: 400;
+      margin: 22px 0 12px;
       padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
       color: var(--ink);
@@ -274,11 +329,16 @@
       display: flex;
       gap: 12px;
       align-items: stretch;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--accent);
     }
 
     .item-photo {
-      width: 92px;
-      height: 92px;
+      width: 90px;
+      height: 90px;
       border-radius: 9px;
       object-fit: cover;
       background: var(--surface-alt);
@@ -296,14 +356,14 @@
     }
 
     .item-name {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: var(--ink);
       line-height: 1.3;
     }
 
     .item-desc {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
       margin-top: 3px;
       line-height: 1.4;
@@ -317,11 +377,11 @@
     }
 
     .tag-chip {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 1px 7px;
+      padding: 2px 7px;
       border-radius: 4px;
     }
 
@@ -334,26 +394,30 @@
     }
 
     .item-price {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--ink);
-      font-variant-numeric: tabular-nums;
     }
 
     .add-btn {
-      border: 1px solid var(--ink);
+      border: 1px solid var(--accent);
       background: transparent;
-      color: var(--ink);
+      color: var(--accent);
       border-radius: 8px;
       padding: 5px 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .add-btn:hover {
-      background: var(--ink);
-      color: var(--surface);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="midnight"] .add-btn:hover {
+      color: #111318;
     }
 
     .qty-control {
@@ -381,16 +445,20 @@
     }
 
     .qty-btn.plus {
-      background: var(--ink);
-      color: var(--surface);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    html[data-theme="midnight"] .qty-btn.plus {
+      color: #111318;
     }
 
     .qty-value {
       min-width: 18px;
       text-align: center;
-      font-weight: 700;
-      font-size: 0.85rem;
-      font-variant-numeric: tabular-nums;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.82rem;
     }
 
     .empty-state {
@@ -433,8 +501,8 @@
     .cart-bar-btn {
       width: 100%;
       max-width: 748px;
-      background: var(--ink);
-      color: var(--surface);
+      background: var(--bar-bg);
+      color: var(--bar-ink);
       border: none;
       border-radius: 12px;
       padding: 13px 18px;
@@ -442,26 +510,32 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(24, 21, 18, 0.24);
-      font-size: 0.92rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
     .cart-count-badge {
+      display: inline-block;
       background: var(--accent);
-      color: #fff;
+      color: #FFFFFF;
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       margin-inline-end: 8px;
+    }
+
+    html[data-theme="midnight"] .cart-count-badge {
+      background: #111318;
+      color: #D8A24A;
     }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 21, 18, 0.55);
+      background: rgba(12, 10, 9, 0.62);
       z-index: 60;
       display: none;
       align-items: flex-end;
@@ -481,13 +555,15 @@
 
     .modal-card {
       background: var(--surface);
+      color: var(--ink);
       width: 100%;
       max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 18px 18px 0 0;
       padding: 20px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
     }
 
     @media (min-width: 640px) {
@@ -506,9 +582,9 @@
     }
 
     .modal-title {
-      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 600;
+      font-family: 'Instrument Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 400;
     }
 
     .close-btn {
@@ -564,7 +640,7 @@
       color: var(--muted);
       border-radius: 8px;
       padding: 8px 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
@@ -573,7 +649,7 @@
     .type-tab.active {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: var(--accent-dark);
+      color: var(--accent);
     }
 
     .form-group {
@@ -582,7 +658,7 @@
 
     .form-label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       margin-bottom: 4px;
       color: var(--ink);
@@ -593,8 +669,9 @@
       padding: 9px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.88rem;
       outline: none;
     }
 
@@ -625,7 +702,7 @@
       border: none;
       border-radius: 10px;
       padding: 12px 16px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       width: 100%;
@@ -641,7 +718,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 16px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       width: 100%;
@@ -660,20 +737,27 @@
       border: 1px solid var(--border);
       background: var(--bg);
       border-radius: 14px;
-      padding: 24px 18px;
+      padding: 22px 18px;
       text-align: center;
       margin-bottom: 14px;
     }
 
+    .qr-seal {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 8px;
+      display: block;
+    }
+
     .qr-tent-brand {
-      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
-      font-size: 1.45rem;
-      font-weight: 600;
+      font-family: 'Instrument Serif', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 400;
       color: var(--ink);
     }
 
     .qr-tent-sub {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin: 4px 0 16px;
     }
@@ -683,7 +767,7 @@
       min-height: 196px;
       margin: 0 auto 14px;
       padding: 12px;
-      background: #fff;
+      background: #FFFFFF;
       border-radius: 12px;
       border: 1px solid var(--border);
       display: grid;
@@ -722,7 +806,7 @@
         display: none !important;
       }
       .qr-tent-preview {
-        border: 2px solid #181512 !important;
+        border: 2px solid #120F0D !important;
         page-break-inside: avoid;
       }
     }
@@ -735,7 +819,7 @@
       <div class="hero-top">
         <a href="../index.html" class="back-link" id="backStudioLink">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-          <span id="backStudioText">MenuLink</span>
+          <span>MenuLink</span>
         </a>
         <div class="hero-actions">
           <button type="button" class="glass-btn" id="qrBtn">
@@ -746,9 +830,12 @@
         </div>
       </div>
 
-      <div>
-        <h1 class="brand-name" id="brandName">...</h1>
-        <p class="brand-tagline" id="brandTagline">...</p>
+      <div class="hero-brand-row">
+        <img src="../assets/brand/roast-crumb-seal.svg" alt="Roast & Crumb seal" class="venue-seal" />
+        <div>
+          <h1 class="brand-name" id="brandName">...</h1>
+          <p class="brand-tagline" id="brandTagline">...</p>
+        </div>
       </div>
     </div>
   </header>
@@ -787,7 +874,7 @@
   </div>
 
   <div class="modal-backdrop" id="cartModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
+    <div class="modal-card" id="cartModalCard">
       <div class="modal-head">
         <h2 class="modal-title" id="cartModalTitle">Your Order</h2>
         <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close">
@@ -844,7 +931,7 @@
   </div>
 
   <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true">
-    <div class="modal-card">
+    <div class="modal-card" id="qrModalCard">
       <div class="modal-head">
         <h2 class="modal-title" id="qrModalTitle">Printable Table QR Card</h2>
         <button type="button" class="close-btn" id="closeQrBtn" aria-label="Close">
@@ -853,6 +940,7 @@
       </div>
 
       <div class="qr-tent-preview">
+        <img src="../assets/brand/roast-crumb-seal.svg" alt="Venue Seal" class="qr-seal" />
         <div class="qr-tent-brand" id="qrBrandName"></div>
         <div class="qr-tent-sub" id="qrScanPrompt">Scan with your camera to browse the menu and order</div>
         <div class="qr-box" id="qrcodeContainer"></div>
@@ -861,20 +949,25 @@
       </div>
 
       <div class="modal-actions no-print">
-        <button type="button" class="btn-wa" style="background: var(--ink);" id="printQrBtn">Print / Save Table Card PDF</button>
+        <button type="button" class="btn-wa" style="background: var(--accent);" id="printQrBtn">Print / Save Table Card PDF</button>
       </div>
     </div>
   </div>
 
   <script src="./menu-data.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
   <script>
     (function () {
       const data = window.MENU_DATA || { brand: {}, categories: [], items: [] };
-      const currencySymbol = (data.brand && data.brand.currencySymbol) || "$";
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const state = {
         lang: "en",
+        theme: "copper",
+        currencySymbol: (data.brand && data.brand.currencySymbol) || "$",
+        currencyRate: 1,
+        customVenueName: "",
         activeCategory: "all",
         search: "",
         cart: {},
@@ -952,8 +1045,14 @@
         }
       };
 
+      function getItemPrice(item) {
+        const raw = Number(item.price || 0) * state.currencyRate;
+        if (state.currencyRate > 2) return Math.round(raw * 2) / 2;
+        return raw;
+      }
+
       function formatMoney(amount) {
-        return currencySymbol + Number(amount || 0).toFixed(2);
+        return state.currencySymbol + Number(amount || 0).toFixed(2);
       }
 
       const els = {
@@ -976,6 +1075,7 @@
         cartViewLabel: document.getElementById("cartViewLabel"),
         cartTotal: document.getElementById("cartTotal"),
         cartModal: document.getElementById("cartModal"),
+        cartModalCard: document.getElementById("cartModalCard"),
         closeCartBtn: document.getElementById("closeCartBtn"),
         cartModalTitle: document.getElementById("cartModalTitle"),
         cartList: document.getElementById("cartList"),
@@ -1001,6 +1101,7 @@
         copyOrderBtn: document.getElementById("copyOrderBtn"),
         cartStatusMsg: document.getElementById("cartStatusMsg"),
         qrModal: document.getElementById("qrModal"),
+        qrModalCard: document.getElementById("qrModalCard"),
         closeQrBtn: document.getElementById("closeQrBtn"),
         qrModalTitle: document.getElementById("qrModalTitle"),
         qrBrandName: document.getElementById("qrBrandName"),
@@ -1023,6 +1124,49 @@
         return state.lang === "ar" ? obj[base + "Ar"] : obj[base + "En"];
       }
 
+      function getActiveBrandName() {
+        if (state.customVenueName.trim()) return state.customVenueName.trim();
+        return pick(data.brand, "name") || "Menu";
+      }
+
+      function animateMenuCards() {
+        if (reducedMotion || typeof window.anime !== "function") return;
+        const cards = els.menuContainer.querySelectorAll(".item-card");
+        if (!cards.length) return;
+        window.anime.remove(cards);
+        window.anime({
+          targets: cards,
+          translateY: [16, 0],
+          opacity: [0, 1],
+          delay: window.anime.stagger(30, { start: 20 }),
+          duration: 380,
+          easing: "easeOutCubic"
+        });
+      }
+
+      function animateCartBounce() {
+        if (reducedMotion || typeof window.anime !== "function") return;
+        window.anime.remove([els.cartCount, els.openCartBtn]);
+        window.anime({
+          targets: els.cartCount,
+          scale: [1, 1.24, 1],
+          duration: 320,
+          easing: "easeOutBack"
+        });
+      }
+
+      function animateModalOpen(cardEl) {
+        if (reducedMotion || typeof window.anime !== "function") return;
+        window.anime.remove(cardEl);
+        window.anime({
+          targets: cardEl,
+          translateY: [22, 0],
+          opacity: [0, 1],
+          duration: 280,
+          easing: "easeOutCubic"
+        });
+      }
+
       function getCartTotals() {
         let count = 0;
         let total = 0;
@@ -1030,7 +1174,7 @@
           const qty = state.cart[item.id] || 0;
           if (qty > 0) {
             count += qty;
-            total += qty * Number(item.price || 0);
+            total += qty * getItemPrice(item);
           }
         }
         return { count, total };
@@ -1040,8 +1184,9 @@
         const next = Math.max(0, (state.cart[itemId] || 0) + delta);
         if (next === 0) delete state.cart[itemId];
         else state.cart[itemId] = next;
-        renderMenu();
+        renderMenu(false);
         renderCartBar();
+        if (delta > 0) animateCartBounce();
         if (els.cartModal.classList.contains("open")) renderCartModal();
       }
 
@@ -1051,7 +1196,7 @@
         document.documentElement.dir = isAr ? "rtl" : "ltr";
         document.body.classList.toggle("lang-ar", isAr);
 
-        const bName = pick(data.brand, "name") || "Menu";
+        const bName = getActiveBrandName();
         document.title = bName + " | MenuLink";
         els.brandName.textContent = bName;
         els.brandTagline.textContent = pick(data.brand, "tagline") || "";
@@ -1082,13 +1227,13 @@
           btn.addEventListener("click", () => {
             state.activeCategory = p.id;
             renderCategoryPills();
-            renderMenu();
+            renderMenu(true);
           });
           els.categoryPills.appendChild(btn);
         }
       }
 
-      function renderMenu() {
+      function renderMenu(animate = true) {
         const q = state.search.trim().toLowerCase();
         const catsToRender = data.categories.filter(
           (c) => state.activeCategory === "all" || c.id === state.activeCategory
@@ -1164,7 +1309,7 @@
 
             const priceEl = document.createElement("div");
             priceEl.className = "item-price";
-            priceEl.textContent = formatMoney(item.price);
+            priceEl.textContent = formatMoney(getItemPrice(item));
             foot.appendChild(priceEl);
 
             if (qty === 0) {
@@ -1214,6 +1359,8 @@
           empty.className = "empty-state";
           empty.textContent = t("emptySearch");
           els.menuContainer.appendChild(empty);
+        } else if (animate) {
+          animateMenuCards();
         }
       }
 
@@ -1259,13 +1406,14 @@
         } else {
           for (const item of selected) {
             const qty = state.cart[item.id];
+            const unitPrice = getItemPrice(item);
             const row = document.createElement("div");
             row.className = "cart-row";
 
             const info = document.createElement("div");
             info.innerHTML = `
               <div class="cart-row-name">${pick(item, "name")}</div>
-              <div class="cart-row-sub">${qty} × ${formatMoney(item.price)} = ${formatMoney(qty * item.price)}</div>
+              <div class="cart-row-sub">${qty} × ${formatMoney(unitPrice)} = ${formatMoney(qty * unitPrice)}</div>
             `;
 
             const ctrl = document.createElement("div");
@@ -1302,7 +1450,7 @@
 
       function buildWhatsAppMessage() {
         const isAr = state.lang === "ar";
-        const brandName = pick(data.brand, "name");
+        const brandName = getActiveBrandName();
         const selected = data.items.filter((i) => (state.cart[i.id] || 0) > 0);
         const { total } = getCartTotals();
 
@@ -1312,7 +1460,7 @@
 
         for (const item of selected) {
           const qty = state.cart[item.id];
-          const subtotal = formatMoney(qty * item.price);
+          const subtotal = formatMoney(qty * getItemPrice(item));
           lines.push(isAr ? `- ${qty}× ${item.nameAr} (${subtotal})` : `- ${qty}x ${item.nameEn} (${subtotal})`);
         }
 
@@ -1342,6 +1490,7 @@
         els.cartStatusMsg.textContent = "";
         renderCartModal();
         els.cartModal.classList.add("open");
+        animateModalOpen(els.cartModalCard);
       }
 
       function closeCartModal() {
@@ -1350,7 +1499,7 @@
 
       function renderQrModal() {
         els.qrModalTitle.textContent = t("qrModalTitle");
-        els.qrBrandName.textContent = pick(data.brand, "name");
+        els.qrBrandName.textContent = getActiveBrandName();
         els.qrScanPrompt.textContent = t("qrScanPrompt");
         els.qrLangHint.textContent = t("qrLangHint");
         els.printQrBtn.textContent = t("printQr");
@@ -1364,7 +1513,7 @@
             text: cleanUrl,
             width: 170,
             height: 170,
-            colorDark: "#181512",
+            colorDark: "#120F0D",
             colorLight: "#FFFFFF",
             correctLevel: window.QRCode.CorrectLevel.M
           });
@@ -1380,17 +1529,49 @@
       function openQrModal() {
         renderQrModal();
         els.qrModal.classList.add("open");
+        animateModalOpen(els.qrModalCard);
       }
 
       function closeQrModal() {
         els.qrModal.classList.remove("open");
       }
 
+      // Live Customizer PostMessage Bridge from Parent Storefront
+      window.addEventListener("message", (event) => {
+        const msg = event && event.data;
+        if (!msg || typeof msg !== "object" || typeof msg.type !== "string") return;
+
+        if (msg.type === "SET_THEME" && ["copper", "matcha", "midnight"].includes(msg.theme)) {
+          state.theme = msg.theme;
+          document.documentElement.setAttribute("data-theme", msg.theme);
+        } else if (msg.type === "SET_CURRENCY" && typeof msg.symbol === "string") {
+          state.currencySymbol = msg.symbol;
+          state.currencyRate = Number(msg.rate) > 0 ? Number(msg.rate) : 1;
+          renderMenu(false);
+          renderCartBar();
+          if (els.cartModal.classList.contains("open")) renderCartModal();
+        } else if (msg.type === "SET_LANG" && (msg.lang === "en" || msg.lang === "ar")) {
+          if (state.lang !== msg.lang) {
+            state.lang = msg.lang;
+            renderHeader();
+            renderCategoryPills();
+            renderMenu(false);
+            renderCartBar();
+            if (els.cartModal.classList.contains("open")) renderCartModal();
+            if (els.qrModal.classList.contains("open")) renderQrModal();
+          }
+        } else if (msg.type === "SET_VENUE_NAME" && typeof msg.name === "string") {
+          state.customVenueName = msg.name;
+          renderHeader();
+          if (els.qrModal.classList.contains("open")) renderQrModal();
+        }
+      });
+
       els.langBtn.addEventListener("click", () => {
         state.lang = state.lang === "en" ? "ar" : "en";
         renderHeader();
         renderCategoryPills();
-        renderMenu();
+        renderMenu(true);
         renderCartBar();
         if (els.cartModal.classList.contains("open")) renderCartModal();
         if (els.qrModal.classList.contains("open")) renderQrModal();
@@ -1398,7 +1579,7 @@
 
       els.searchInput.addEventListener("input", (e) => {
         state.search = e.target.value;
-        renderMenu();
+        renderMenu(false);
       });
 
       els.openCartBtn.addEventListener("click", openCartModal);
@@ -1458,13 +1639,14 @@
 
       renderHeader();
       renderCategoryPills();
-      renderMenu();
+      renderMenu(false);
       renderCartBar();
 
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("qr") === "1") {
-        window.addEventListener("load", openQrModal);
-      }
+      window.addEventListener("load", () => {
+        animateMenuCards();
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("qr") === "1") openQrModal();
+      });
     })();
   </script>
 </body>
