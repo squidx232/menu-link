@@ -20,7 +20,10 @@ window.MENU_DATA = {
     roastNoteEn: "House Espresso: Colombia Huila, washed · Oat & almond milk +$0.75",
     roastNoteAr: "إسبريسو الدار: كولومبيا هويلا مغسول · حليب شوفان ولوز +$0.75",
     heroImage: "../assets/images/hero-cafe.jpg",
+    orderChannel: "whatsapp", // "whatsapp" | "sms" | "email" | "view-only"
     whatsapp: "201270006499",
+    smsNumber: "+201270006499",
+    orderEmail: "sales@themenulink.net",
     currencySymbol: "$",
     currencyCode: "USD"
   },

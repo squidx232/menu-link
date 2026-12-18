@@ -968,6 +968,7 @@
         currencySymbol: (data.brand && data.brand.currencySymbol) || "$",
         currencyRate: 1,
         customVenueName: "",
+        orderChannel: (data.brand && data.brand.orderChannel) || "whatsapp",
         activeCategory: "all",
         search: "",
         cart: {},
@@ -1000,6 +1001,8 @@
           notesPh: "Oat milk, extra shot, warm pastry...",
           totalLabel: "Total",
           sendWa: "Send Order on WhatsApp",
+          sendSms: "Send Order via SMS Text",
+          sendEmail: "Send Order via Email",
           copyOrder: "Copy Order Text",
           copied: "Order copied. Paste it into WhatsApp or SMS.",
           emptyCartWarn: "Please add at least one item first.",
@@ -1034,6 +1037,8 @@
           notesPh: "حليب شوفان، تسخين الكرواسون...",
           totalLabel: "الإجمالي",
           sendWa: "إرسال الطلب عبر واتساب",
+          sendSms: "إرسال الطلب برسالة SMS",
+          sendEmail: "إرسال الطلب عبر البريد",
           copyOrder: "نسخ نص الطلب",
           copied: "تم نسخ الطلب. يمكنك إرساله مباشرة.",
           emptyCartWarn: "أضف صنفاً واحداً على الأقل أولاً.",
@@ -1312,37 +1317,39 @@
             priceEl.textContent = formatMoney(getItemPrice(item));
             foot.appendChild(priceEl);
 
-            if (qty === 0) {
-              const addBtn = document.createElement("button");
-              addBtn.type = "button";
-              addBtn.className = "add-btn";
-              addBtn.textContent = t("add");
-              addBtn.addEventListener("click", () => updateQty(item.id, 1));
-              foot.appendChild(addBtn);
-            } else {
-              const ctrl = document.createElement("div");
-              ctrl.className = "qty-control";
+            if (state.orderChannel !== "view-only") {
+              if (qty === 0) {
+                const addBtn = document.createElement("button");
+                addBtn.type = "button";
+                addBtn.className = "add-btn";
+                addBtn.textContent = t("add");
+                addBtn.addEventListener("click", () => updateQty(item.id, 1));
+                foot.appendChild(addBtn);
+              } else {
+                const ctrl = document.createElement("div");
+                ctrl.className = "qty-control";
 
-              const minus = document.createElement("button");
-              minus.type = "button";
-              minus.className = "qty-btn";
-              minus.textContent = "−";
-              minus.addEventListener("click", () => updateQty(item.id, -1));
+                const minus = document.createElement("button");
+                minus.type = "button";
+                minus.className = "qty-btn";
+                minus.textContent = "−";
+                minus.addEventListener("click", () => updateQty(item.id, -1));
 
-              const val = document.createElement("span");
-              val.className = "qty-value";
-              val.textContent = String(qty);
+                const val = document.createElement("span");
+                val.className = "qty-value";
+                val.textContent = String(qty);
 
-              const plus = document.createElement("button");
-              plus.type = "button";
-              plus.className = "qty-btn plus";
-              plus.textContent = "+";
-              plus.addEventListener("click", () => updateQty(item.id, 1));
+                const plus = document.createElement("button");
+                plus.type = "button";
+                plus.className = "qty-btn plus";
+                plus.textContent = "+";
+                plus.addEventListener("click", () => updateQty(item.id, 1));
 
-              ctrl.appendChild(minus);
-              ctrl.appendChild(val);
-              ctrl.appendChild(plus);
-              foot.appendChild(ctrl);
+                ctrl.appendChild(minus);
+                ctrl.appendChild(val);
+                ctrl.appendChild(plus);
+                foot.appendChild(ctrl);
+              }
             }
 
             body.appendChild(top);
@@ -1366,10 +1373,16 @@
 
       function renderCartBar() {
         const { count, total } = getCartTotals();
-        els.cartBar.classList.toggle("visible", count > 0);
+        els.cartBar.classList.toggle("visible", state.orderChannel !== "view-only" && count > 0);
         els.cartCount.textContent = String(count);
         els.cartViewLabel.textContent = t("viewCart");
         els.cartTotal.textContent = formatMoney(total);
+      }
+
+      function getSendBtnLabel() {
+        if (state.orderChannel === "sms") return t("sendSms");
+        if (state.orderChannel === "email") return t("sendEmail");
+        return t("sendWa");
       }
 
       function renderCartModal() {
@@ -1389,7 +1402,7 @@
         els.labelNotes.textContent = t("notesLabel");
         els.orderNotes.placeholder = t("notesPh");
         els.summaryTotalLabel.textContent = t("totalLabel");
-        els.sendWaBtn.textContent = t("sendWa");
+        els.sendWaBtn.textContent = getSendBtnLabel();
         els.copyOrderBtn.textContent = t("copyOrder");
 
         els.dineinFields.style.display = state.orderType === "dinein" ? "block" : "none";
@@ -1564,6 +1577,12 @@
           state.customVenueName = msg.name;
           renderHeader();
           if (els.qrModal.classList.contains("open")) renderQrModal();
+        } else if (msg.type === "SET_ORDER_CHANNEL" && ["whatsapp", "sms", "email", "view-only"].includes(msg.channel)) {
+          state.orderChannel = msg.channel;
+          if (msg.channel === "view-only" && els.cartModal.classList.contains("open")) closeCartModal();
+          renderMenu(false);
+          renderCartBar();
+          if (els.cartModal.classList.contains("open")) renderCartModal();
         }
       });
 
@@ -1611,8 +1630,20 @@
           els.cartStatusMsg.textContent = t("emptyCartWarn");
           return;
         }
+        const rawText = buildWhatsAppMessage();
+        const msg = encodeURIComponent(rawText);
+        if (state.orderChannel === "sms") {
+          const smsNum = String((data.brand && (data.brand.smsNumber || data.brand.whatsapp)) || "").replace(/[^\d+]/g, "");
+          window.location.href = `sms:${smsNum}?body=${msg}`;
+          return;
+        }
+        if (state.orderChannel === "email") {
+          const orderEmail = (data.brand && data.brand.orderEmail) || "sales@themenulink.net";
+          const subject = encodeURIComponent(`New Order - ${getActiveBrandName()}`);
+          window.location.href = `mailto:${orderEmail}?subject=${subject}&body=${msg}`;
+          return;
+        }
         const phone = String((data.brand && data.brand.whatsapp) || "").replace(/\D/g, "");
-        const msg = encodeURIComponent(buildWhatsAppMessage());
         window.open(`https://wa.me/${phone}?text=${msg}`, "_blank", "noopener");
       });
 

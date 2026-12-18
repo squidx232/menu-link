@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MenuLink — Branded QR Menus &amp; Direct WhatsApp Ordering</title>
+  <title>MenuLink — Branded QR Menus &amp; Flexible Counter Ordering</title>
   <link rel="icon" type="image/svg+xml" href="./assets/brand/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -942,6 +942,15 @@
                 <button type="button" class="ctrl-chip" data-lang="ar">العربية (RTL)</button>
               </div>
             </div>
+            <div>
+              <span class="ctrl-label" id="lblOrderChannel">Order Channel</span>
+              <div class="chip-group" id="orderChannelGroup">
+                <button type="button" class="ctrl-chip active" data-channel="whatsapp" id="chWhatsapp">WhatsApp</button>
+                <button type="button" class="ctrl-chip" data-channel="sms" id="chSms">SMS Text</button>
+                <button type="button" class="ctrl-chip" data-channel="email" id="chEmail">Email Ticket</button>
+                <button type="button" class="ctrl-chip" data-channel="view-only" id="chViewOnly">View-Only</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1173,7 +1182,7 @@
           langBtn: "عربي",
           heroEyebrow: "Independent Hospitality Studio",
           heroTitle: "Replace clunky menu PDFs with a branded QR menu built to convert.",
-          heroSub: "Guests scan your table tent, load real dish photos in under a second on mobile data, flip between English and Arabic, and send clean table or pickup orders straight to your WhatsApp—with zero monthly fees.",
+          heroSub: "Guests scan your table tent, load real dish photos in under a second on mobile data, switch languages, and order via WhatsApp, SMS text, Email—or browse clean View-Only—with zero monthly fees.",
           heroContactCta: "Request Free 24h Preview",
           heroWaCta: "WhatsApp (+20 127 000 6499)",
           mLoadLbl: "Mobile page load",
@@ -1189,16 +1198,21 @@
           thMidnight: "Midnight Bistro",
           lblCurrPick: "Menu Currency",
           lblIframeLang: "Menu Language",
+          lblOrderChannel: "Order Channel",
+          chWhatsapp: "WhatsApp",
+          chSms: "SMS Text",
+          chEmail: "Email Ticket",
+          chViewOnly: "View-Only",
           phoneOpenLink: "Open fullscreen",
           venuesKicker: "Built for Real Counter Service",
           venuesTitle: "Appetizing photography, clean typography, and zero app friction.",
-          venuesSub: "Designed around how guests actually order from a table, bakery display, or street food window.",
+          venuesSub: "Works in any country—choose WhatsApp, SMS text, Email tickets, or pure View-Only mode.",
           v1Title: "Specialty Coffee Bars",
-          v1Desc: "Highlight single-origin notes, milk alternatives, and iced drinks with instant table ordering to your counter WhatsApp.",
+          v1Desc: "Highlight single-origin notes, milk alternatives, and iced drinks with instant table ordering via WhatsApp, SMS, or pure View-Only.",
           v2Title: "Artisan Bakehouses",
-          v2Desc: "Showcase fresh morning pastries and cakes with dietary tags and one-tap pickup pre-orders before items sell out.",
+          v2Desc: "Showcase fresh morning pastries and cakes with dietary tags and one-tap pickup pre-orders via SMS, WhatsApp, or email before items sell out.",
           v3Title: "Bistros & Food Trucks",
-          v3Desc: "Turn queues into tapped orders—guests pick their sandwich or plate in seconds and copy or send an itemized ticket.",
+          v3Desc: "Turn queues into tapped orders—guests pick their sandwich or plate in seconds and send an itemized ticket via SMS, WhatsApp, or email.",
           savKicker: "Stop Renting Your Own Menu",
           savTitle: "Calculate what monthly QR menu subscriptions cost over 3 years.",
           savSub: "MenuLink runs as clean static code on edge servers—so you pay once instead of paying rent forever.",
@@ -1214,7 +1228,7 @@
           compRows: [
             ["Mobile Load Speed", "Slow 5–15 MB download", "Heavy JS / App wrappers", "Under 1 second"],
             ["Annual Cost", "Free, but hard to edit", "$468 – $948 / year", "$79 – $149 once"],
-            ["WhatsApp Order Cart", "None (manual typing)", "Often locked on higher tiers", "Built-in (0% commission)"],
+            ["Flexible Ordering", "None (manual typing)", "Often locked on higher tiers", "WhatsApp, SMS, Email, or View-Only (0% fee)"],
             ["English + Arabic RTL", "Requires two separate PDFs", "Extra plugin cost", "One-tap toggle included"],
             ["Printable Table QR", "Manual design required", "Often watermarked", "Print-ready card built in"]
           ],
@@ -1227,7 +1241,7 @@
           p1List: [
             "Up to 25 menu items with categories & live search",
             "Local currency formatting ($, £, €, AED, SAR)",
-            "Direct WhatsApp order cart (0% commission)",
+            "Flexible ordering: WhatsApp, SMS, Email, or View-Only",
             "Printable table tent QR card",
             "14 days of free price & item updates"
           ],
@@ -1263,8 +1277,8 @@
           navDemoBtn: "الديمو الكامل",
           langBtn: "EN",
           heroEyebrow: "استوديو قوائم الطعام الرقمية",
-          heroTitle: "استبدل ملفات الـ PDF البطيئة بمينيو QR مخصص لهويتك يرسل الطلبات لواتساب.",
-          heroSub: "يمسح الضيف كود الطاولة، يتصفح صور الأطباق الحقيقية بالإنجليزية أو العربية في أقل من ثانية، ويرسل طلب الطاولة أو الاستلام مباشرة إلى واتساب — بدون اشتراكات شهرية.",
+          heroTitle: "استبدل ملفات الـ PDF البطيئة بمينيو QR مخصص لهويتك بدون اشتراك شهري.",
+          heroSub: "يمسح الضيف كود الطاولة، يتصفح صور الأطباق الحقيقية بالإنجليزية أو العربية في أقل من ثانية، ويرسل الطلب عبر واتساب أو SMS أو الإيميل — أو يتصفح للعرض فقط.",
           heroContactCta: "اطلب معاينة مجانية خلال 24 ساعة",
           heroWaCta: "واتساب (+20 127 000 6499)",
           mLoadLbl: "سرعة الفتح على الجوال",
@@ -1280,16 +1294,21 @@
           thMidnight: "بيسترو ليلي",
           lblCurrPick: "العملة",
           lblIframeLang: "لغة المينيو",
+          lblOrderChannel: "طريقة الطلب",
+          chWhatsapp: "واتساب",
+          chSms: "رسالة SMS",
+          chEmail: "تذكرة إيميل",
+          chViewOnly: "عرض فقط",
           phoneOpenLink: "شاشة كاملة",
-          venuesKicker: "مصمم لخدمة العملاء الفعلية",
+          venuesKicker: "مصمم لخدمة العملاء في كل مكان",
           venuesTitle: "صور حقيقية، خطوط مقروءة، وبدون تحميل تطبيقات.",
-          venuesSub: "تجربة عملية تناسب الطاولات، واجهة المخبز، وطلبات الاستلام السريع.",
+          venuesSub: "يناسب أي دولة — اختر الطلب عبر واتساب، رسائل SMS، الإيميل، أو وضع العرض فقط.",
           v1Title: "مقاهي القهوة المختصة",
-          v1Desc: "أبرز نكهات التحميص وخيارات الحليب والمشروبات الباردة مع طلب فوري للطاولة عبر واتساب.",
+          v1Desc: "أبرز نكهات التحميص وخيارات الحليب والمشروبات الباردة مع طلب عبر واتساب أو SMS أو للعرض فقط.",
           v2Title: "المخابز والحلويات",
-          v2Desc: "اعرض المخبوزات الطازجة بالصور والوسوم الغذائية مع إمكانية الحجز المسبق للاستلام.",
+          v2Desc: "اعرض المخبوزات الطازجة بالصور والوسوم الغذائية مع حجز مسبق للاستلام عبر SMS أو واتساب أو البريد.",
           v3Title: "المطاعم والفود تركس",
-          v3Desc: "حوّل طوابير الانتظار إلى طلبات منظمة يختارها العميل في ثوانٍ مع فاتورة واتساب واضحة.",
+          v3Desc: "حوّل طوابير الانتظار إلى طلبات منظمة يرسلها العميل في ثوانٍ عبر SMS أو واتساب أو البريد.",
           savKicker: "توقف عن دفع إيجار شهري لقائمتك",
           savTitle: "احسب كم توفر خلال 3 سنوات مقارنة بالمنصات الشهرية.",
           savSub: "يعمل MenuLink بكود ثابت خفيف فائق السرعة — تدفع مرة واحدة وتمتلكه.",
@@ -1305,7 +1324,7 @@
           compRows: [
             ["سرعة الفتح على الجوال", "تحميل بطيء 5–15 ميجا", "صفحات ثقيلة", "أقل من ثانية واحدة"],
             ["التكلفة السنوية", "مجاني لكن تعديله صعب", "$468 – $948 سنوياً", "$79 – $149 مرة واحدة"],
-            ["سلة طلبات واتساب", "غير متوفرة", "غالباً بباقات أغلى", "مدمجة بعمولة 0%"],
+            ["مرونة الطلب", "غير متوفرة", "غالباً بباقات أغلى", "واتساب، SMS، إيميل، أو عرض فقط (عمولة 0%)"],
             ["عربي RTL + إنجليزي", "يتطلب ملفين منفصلين", "تكلفة إضافية", "تبديل فوري بضغطة واحدة"],
             ["كارت QR للطباعة", "تصميم يدوي", "علامة مائية أحياناً", "جاهز للطباعة تلقائياً"]
           ],
@@ -1318,7 +1337,7 @@
           p1List: [
             "حتى 25 صنفاً مع بحث وتصنيفات فورية",
             "عملة بلدك ($, £, €, AED, SAR)",
-            "سلة طلبات واتساب مباشرة (عمولة 0%)",
+            "طلب مرن: واتساب، SMS، إيميل، أو عرض فقط",
             "كارت QR جاهز للطباعة على الطاولات",
             "تعديلات مجانية للأسعار لمدة 14 يوماً"
           ],
@@ -1371,7 +1390,7 @@
           "navBrand", "navStudio", "navVenues", "navSavings", "navPricing", "navContact", "navDemoBtn", "langBtn",
           "heroEyebrow", "heroTitle", "heroSub", "heroContactCta", "heroWaCta",
           "mLoadLbl", "mFeeLbl", "mCommLbl", "custTitle", "custLive", "lblVenueInput", "lblThemePick",
-          "thCopper", "thMatcha", "thMidnight", "lblCurrPick", "lblIframeLang", "phoneOpenLink",
+          "thCopper", "thMatcha", "thMidnight", "lblCurrPick", "lblIframeLang", "lblOrderChannel", "chWhatsapp", "chSms", "chEmail", "chViewOnly", "phoneOpenLink",
           "venuesKicker", "venuesTitle", "venuesSub", "v1Title", "v1Desc", "v2Title", "v2Desc", "v3Title", "v3Desc",
           "savKicker", "savTitle", "savSub", "lblSaasFee", "lblLocCount", "lbl3YrSaas", "lblMenuLinkCost", "lblNetSavings",
           "thFeature", "thPdf", "thSaas", "thMenuLink",
@@ -1425,6 +1444,13 @@
         btn.addEventListener("click", () => {
           document.querySelectorAll("#iframeLangGroup .ctrl-chip").forEach((b) => b.classList.toggle("active", b === btn));
           postToDemo({ type: "SET_LANG", lang: btn.dataset.lang });
+        });
+      });
+
+      document.querySelectorAll("#orderChannelGroup .ctrl-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#orderChannelGroup .ctrl-chip").forEach((b) => b.classList.toggle("active", b === btn));
+          postToDemo({ type: "SET_ORDER_CHANNEL", channel: btn.dataset.channel });
         });
       });
 
