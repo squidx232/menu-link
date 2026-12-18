@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenuLink — Fast QR Menus &amp; Direct WhatsApp Ordering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FFFDF9;
+      --surface-alt: #EFE9DF;
+      --ink: #181512;
+      --muted: #6B635B;
+      --border: #E4DDD2;
+      --accent: #8C3F19;
+      --accent-dark: #6E3012;
+      --accent-soft: #F3E6DF;
+      --wa: #1C5C3D;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.lang-ar {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .nav {
+      background: rgba(247, 244, 238, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.dark {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+      }
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.95rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-primary:hover {
+      background: #2C2620;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-thumb {
+      width: 64px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .hero-meta-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Interactive Phone Frame */
+    .phone-frame {
+      background: #181512;
+      border-radius: 30px;
+      padding: 10px;
+      box-shadow: 0 24px 48px rgba(24, 21, 18, 0.16);
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .phone-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px 8px;
+      color: rgba(255, 253, 249, 0.72);
+      font-size: 0.72rem;
+    }
+
+    .phone-bar a {
+      color: #FFFDF9;
+      text-decoration: underline;
+    }
+
+    .phone-screen {
+      background: var(--bg);
+      border-radius: 22px;
+      overflow: hidden;
+      height: 540px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .phone-screen iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: start;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td.highlight-col, th.highlight-col {
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .pricing-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--ink);
+    }
+
+    .price-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-name {
+      font-family: 'Newsreader', 'IBM Plex Sans Arabic', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    .price-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .price-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 6px 0 2px;
+    }
+
+    .price-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .feat-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .feat-bullet {
+      color: var(--wa);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .payment-banner {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .payment-banner strong {
+      color: var(--ink);
+    }
+
+    .footer {
+      padding: 28px 0 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="logo" id="navBrand">MenuLink</div>
+      <div class="nav-actions">
+        <a href="#pricing" class="nav-link" id="navPricingLink">Pricing</a>
+        <a href="./demo/index.html" class="pill-btn dark" id="navDemoBtn">Open Fullscreen Demo</a>
+        <button type="button" class="pill-btn" id="langBtn">عربي</button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" id="heroEyebrow">For independent cafes, bakeries &amp; food trucks</span>
+        <h1 class="hero-title" id="heroTitle">Replace slow menu PDFs with a fast QR menu that sends orders to WhatsApp.</h1>
+        <p class="hero-sub" id="heroSub">
+          Guests scan your table card, browse real dish photos in English or Arabic on mobile data in under a second, and send clean table or pickup orders straight to your WhatsApp—with zero monthly software fees.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" id="heroEmailCta">Request a Free 24h Preview</button>
+          <button type="button" class="btn btn-outline" id="heroWaCta">Message on WhatsApp</button>
+          <a href="./demo/index.html" class="btn btn-outline" id="heroDemoCta">Open Demo Fullscreen</a>
+        </div>
+
+        <div class="hero-meta-strip">
+          <img src="./assets/images/hero-cafe.jpg" alt="Specialty espresso preparation" class="hero-thumb" />
+          <p class="hero-meta-text" id="heroMetaText">
+            See your own menu live with your venue name and photos before paying a dollar. One-time setup from $79.
+          </p>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-bar">
+          <span id="phoneLabel">Interactive Live Demo — Scroll &amp; tap items</span>
+          <a href="./demo/index.html" id="phoneOpenLink">Full screen</a>
+        </div>
+        <div class="phone-screen">
+          <iframe src="./demo/index.html" title="Roast &amp; Crumb Live QR Menu Demo"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" id="compTitle">Why venues switch from PDFs and monthly menu apps</h2>
+        <p class="section-sub" id="compSub">Lightweight static architecture means instant load speeds and zero recurring server rent.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="thFeature">Feature</th>
+              <th id="thPdf">PDF / Photo Menu</th>
+              <th id="thSaas">Monthly Menu SaaS</th>
+              <th class="highlight-col" id="thMenuLink">MenuLink</th>
+            </tr>
+          </thead>
+          <tbody id="compBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" id="priceTitle">One-time pricing. Preview live first.</h2>
+        <p class="section-sub" id="priceSub">Send your current menu photo or link—we build a working preview under your venue name within 24 hours.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <div>
+            <div class="price-head">
+              <h3 class="price-name" id="p1Name">Starter</h3>
+            </div>
+            <div class="price-num" id="p1Price">$79</div>
+            <div class="price-note" id="p1Note">One-time setup · Zero monthly fees</div>
+            <ul class="feat-list" id="p1List"></ul>
+          </div>
+          <div class="booking-actions">
+            <button type="button" class="btn btn-primary" id="bookStarterEmailBtn">Request Starter via Email</button>
+            <button type="button" class="btn btn-outline" id="bookStarterWaBtn">Book via WhatsApp</button>
+          </div>
+        </article>
+
+        <article class="price-card featured">
+          <div>
+            <div class="price-head">
+              <h3 class="price-name" id="p2Name">Pro Bilingual</h3>
+              <span class="price-tag" id="p2Tag">Most Popular</span>
+            </div>
+            <div class="price-num" id="p2Price">$149</div>
+            <div class="price-note" id="p2Note">One-time setup · Brand colors &amp; photos</div>
+            <ul class="feat-list" id="p2List"></ul>
+          </div>
+          <div class="booking-actions">
+            <button type="button" class="btn btn-primary" id="bookProEmailBtn">Request Pro via Email</button>
+            <button type="button" class="btn btn-outline" id="bookProWaBtn">Book via WhatsApp</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="payment-banner">
+        <span><strong id="payMethodsLabel">Accepted worldwide:</strong> <span id="payNoteText"></span></span>
+        <span id="contactEmailDisplay">menu.link.sales@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="border-bottom: none;">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" id="stepsTitle">How launch works</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-kicker" id="s1Kicker">Step 01</div>
+          <h3 id="s1Title">Send your current menu</h3>
+          <p id="s1Desc">Email a link, PDF, or phone photo of your menu plus the WhatsApp number for orders.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker" id="s2Kicker">Step 02</div>
+          <h3 id="s2Title">Test your preview in 24 hours</h3>
+          <p id="s2Desc">We build a live mobile menu with your venue name and photos so you can test every tap before paying.</p>
+        </article>
+        <article class="card">
+          <div class="card-kicker" id="s3Kicker">Step 03</div>
+          <h3 id="s3Title">Pay once and print your QR</h3>
+          <p id="s3Desc">Approve the preview, pay once, and receive your live URL plus a print-ready table tent QR card.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container footer">
+    <span id="footerText">MenuLink — Lightweight QR Menus &amp; Direct WhatsApp Ordering</span>
+    <a href="./demo/index.html" id="footerDemoLink">View Roast &amp; Crumb Sample Menu</a>
+  </footer>
+
+  <script>
+    const AGENCY_CONFIG = {
+      whatsapp: "447000000000",
+      email: "menu.link.sales@gmail.com",
+      paymentNote: "Card checkout link, PayPal, Wise, or Payoneer"
+    };
+
+    (function () {
+      let lang = "en";
+
+      const COPY = {
+        en: {
+          navBrand: "MenuLink",
+          navPricingLink: "Pricing",
+          navDemoBtn: "Open Fullscreen Demo",
+          langBtn: "عربي",
+          heroEyebrow: "For independent cafes, bakeries & food trucks",
+          heroTitle: "Replace slow menu PDFs with a fast QR menu that sends orders to WhatsApp.",
+          heroSub: "Guests scan your table card, browse real dish photos in English or Arabic on mobile data in under a second, and send clean table or pickup orders straight to your WhatsApp—with zero monthly software fees.",
+          heroEmailCta: "Request a Free 24h Preview",
+          heroWaCta: "Message on WhatsApp",
+          heroDemoCta: "Open Demo Fullscreen",
+          heroMetaText: "See your own menu live with your venue name and photos before paying a dollar. One-time setup from $79.",
+          phoneLabel: "Interactive Live Demo — Scroll & tap items",
+          phoneOpenLink: "Full screen",
+          compTitle: "Why venues switch from PDFs and monthly menu apps",
+          compSub: "Lightweight static architecture means instant load speeds and zero recurring server rent.",
+          thFeature: "Feature",
+          thPdf: "PDF / Photo Menu",
+          thSaas: "Monthly Menu SaaS",
+          thMenuLink: "MenuLink",
+          compRows: [
+            ["Mobile Load Speed", "Slow 5–15 MB download", "Heavy JS / App wrappers", "Under 1 second"],
+            ["Annual Cost", "Free, but hard to edit", "$468 – $948 / year", "$79 – $149 once"],
+            ["WhatsApp Order Cart", "None (manual typing)", "Often locked on higher tiers", "Built-in (0% commission)"],
+            ["English + Arabic RTL", "Requires two separate PDFs", "Extra plugin cost", "One-tap toggle included"],
+            ["Printable Table QR", "Manual design required", "Often watermarked", "Print-ready card built in"]
+          ],
+          priceTitle: "One-time pricing. Preview live first.",
+          priceSub: "Send your current menu photo or link—we build a working preview under your venue name within 24 hours.",
+          p1Name: "Starter",
+          p1Price: "$79",
+          p1Note: "One-time setup · Zero monthly fees",
+          p1List: [
+            "Up to 25 menu items with categories & live search",
+            "Local currency formatting ($, £, €, AED, SAR)",
+            "Direct WhatsApp order cart (0% commission)",
+            "Printable table tent QR card",
+            "14 days of free price & item updates"
+          ],
+          bookStarterEmailBtn: "Request Starter via Email",
+          bookStarterWaBtn: "Book via WhatsApp",
+          p2Name: "Pro Bilingual",
+          p2Tag: "Most Popular",
+          p2Price: "$149",
+          p2Note: "One-time setup · Brand colors & photos",
+          p2List: [
+            "Unlimited menu items, categories & dietary tags",
+            "Full bilingual English LTR + Arabic RTL toggle",
+            "Dine-in table, Pickup & Delivery checkout",
+            "Photo-rich menu cards & custom brand styling",
+            "30 days of free menu & promo edits"
+          ],
+          bookProEmailBtn: "Request Pro via Email",
+          bookProWaBtn: "Book via WhatsApp",
+          payMethodsLabel: "Accepted worldwide:",
+          stepsTitle: "How launch works",
+          s1Kicker: "Step 01",
+          s1Title: "Send your current menu",
+          s1Desc: "Email a link, PDF, or phone photo of your menu plus the WhatsApp number for orders.",
+          s2Kicker: "Step 02",
+          s2Title: "Test your preview in 24 hours",
+          s2Desc: "We build a live mobile menu with your venue name and photos so you can test every tap before paying.",
+          s3Kicker: "Step 03",
+          s3Title: "Pay once and print your QR",
+          s3Desc: "Approve the preview, pay once, and receive your live URL plus a print-ready table tent QR card.",
+          footerText: "MenuLink — Lightweight QR Menus & Direct WhatsApp Ordering",
+          footerDemoLink: "View Roast & Crumb Sample Menu",
+          waPreview: "Hi, I'd like a free 24h QR menu preview for my venue (Venue name: )",
+          waStarter: "Hi, I'd like to book the Starter QR Menu package ($79 one-time).",
+          waPro: "Hi, I'd like to book the Pro Bilingual QR Menu package ($149 one-time).",
+          emailSubjectPreview: "Free QR Menu Preview Request",
+          emailSubjectStarter: "Starter QR Menu Request ($79)",
+          emailSubjectPro: "Pro Bilingual QR Menu Request ($149)"
+        },
+        ar: {
+          navBrand: "MenuLink",
+          navPricingLink: "الأسعار",
+          navDemoBtn: "فتح الديمو بالكامل",
+          langBtn: "EN",
+          heroEyebrow: "للمقاهي والمخابز المستقلة والفود تركس",
+          heroTitle: "استبدل ملفات الـ PDF البطيئة بمينيو QR سريع يرسل الطلبات إلى واتساب.",
+          heroSub: "يمسح الضيف كود الطاولة، ويتصفح صور الأصناف الحقيقية بالإنجليزية أو العربية خلال ثانية على بيانات الجوال، ويرسل طلبه مرتباً إلى رقم الواتساب — بدون أي اشتراك شهري.",
+          heroEmailCta: "اطلب معاينة مجانية خلال 24 ساعة",
+          heroWaCta: "تواصل عبر واتساب",
+          heroDemoCta: "فتح الديمو بالكامل",
+          heroMetaText: "شاهد المينيو باسم مكانك وصورك أونلاين أولاً قبل دفع أي مبلغ. دفعة واحدة تبدأ من $79.",
+          phoneLabel: "معاينة تفاعلية مباشرة — تصفح وجرب السلة",
+          phoneOpenLink: "شاشة كاملة",
+          compTitle: "لماذا تنتقل الأماكن من ملفات PDF والاشتراكات الشهرية؟",
+          compSub: "تصميم خفيف بدون قواعد بيانات ثقيلة يعني فتحاً فورياً وبدون فواتير شهرية.",
+          thFeature: "الميزة",
+          thPdf: "ملف PDF / صور",
+          thSaas: "منصات الاشتراك الشهري",
+          thMenuLink: "MenuLink",
+          compRows: [
+            ["سرعة الفتح على الجوال", "تحميل بطيء 5–15 ميجا", "تطبيقات وصفحات ثقيلة", "أقل من ثانية واحدة"],
+            ["التكلفة السنوية", "مجاني لكن تعديله صعب", "$468 – $948 سنوياً", "$79 – $149 مرة واحدة"],
+            ["سلة طلبات واتساب", "غير متوفرة", "غالباً بباقات أعلى", "مدمجة بعمولة 0%"],
+            ["عربي RTL + إنجليزي", "يتطلب ملفين منفصلين", "تكلفة إضافية", "تبديل فوري بضغطة واحدة"],
+            ["كارت QR للطباعة", "تصميم يدوي", "علامة مائية أحياناً", "جاهز للطباعة تلقائياً"]
+          ],
+          priceTitle: "دفعة واحدة فقط. المعاينة مجانية أولاً.",
+          priceSub: "أرسل لنا صورة أو رابط المينيو الحالي، ونجهز لك نسخة حية باسم مكانك خلال 24 ساعة.",
+          p1Name: "باقة Starter",
+          p1Price: "$79",
+          p1Note: "دفعة واحدة · بدون اشتراك شهري",
+          p1List: [
+            "حتى 25 صنفاً مع بحث وتصنيفات فورية",
+            "عملة بلدك ($, £, €, AED, SAR)",
+            "سلة طلبات واتساب مباشرة (عمولة 0%)",
+            "كارت QR جاهز للطباعة على الطاولات",
+            "تعديلات مجانية للأسعار لمدة 14 يوماً"
+          ],
+          bookStarterEmailBtn: "اطلب Starter عبر الإيميل",
+          bookStarterWaBtn: "احجز عبر واتساب",
+          p2Name: "باقة Pro ثنائية اللغة",
+          p2Tag: "الأكثر طلباً",
+          p2Price: "$149",
+          p2Note: "دفعة واحدة · ألوان البراند والصور",
+          p2List: [
+            "أصناف وتصنيفات ووسوم غذائية غير محدودة",
+            "تبديل فوري بين العربية RTL والإنجليزية LTR",
+            "خيارات داخل المكان + استلام + توصيل",
+            "عرض بصور حقيقية وهوية مخصصة لمكانك",
+            "تعديلات وعروض مجانية لمدة 30 يوماً"
+          ],
+          bookProEmailBtn: "اطلب Pro عبر الإيميل",
+          bookProWaBtn: "احجز عبر واتساب",
+          payMethodsLabel: "طرق الدفع العالمية:",
+          stepsTitle: "كيف نبدأ العمل؟",
+          s1Kicker: "الخطوة 01",
+          s1Title: "أرسل المينيو الحالي",
+          s1Desc: "أرسل صورة أو رابط المينيو الحالي مع رقم الواتساب الخاص باستقبال الطلبات.",
+          s2Kicker: "الخطوة 02",
+          s2Title: "جرب المعاينة خلال 24 ساعة",
+          s2Desc: "نبني نسخة حية باسم مكانك وصور أصنافك لتجربها على جوالك قبل الدفع.",
+          s3Kicker: "الخطوة 03",
+          s3Title: "ادفع مرة واطبع الكود",
+          s3Desc: "بعد الاعتماد والدفع تستلم الرابط النهائي وملف كارت الطاولة الجاهز للطباعة.",
+          footerText: "MenuLink — قوائم QR سريعة وطلبات واتساب مباشرة",
+          footerDemoLink: "عرض مثال قائمة Roast & Crumb",
+          waPreview: "أهلاً، أرغب في معاينة مجانية لمينيو QR لمكاني خلال 24 ساعة (اسم المكان: )",
+          waStarter: "أهلاً، أرغب في حجز باقة Starter ($79 دفعة واحدة).",
+          waPro: "أهلاً، أرغب في حجز باقة Pro ثنائية اللغة ($149 دفعة واحدة).",
+          emailSubjectPreview: "Free QR Menu Preview Request",
+          emailSubjectStarter: "Starter QR Menu Request ($79)",
+          emailSubjectPro: "Pro Bilingual QR Menu Request ($149)"
+        }
+      };
+
+      document.getElementById("payNoteText").textContent = AGENCY_CONFIG.paymentNote;
+      document.getElementById("contactEmailDisplay").textContent = AGENCY_CONFIG.email;
+
+      function openWhatsApp(msgKey) {
+        const phone = String(AGENCY_CONFIG.whatsapp || "").replace(/\D/g, "");
+        const text = encodeURIComponent(COPY[lang][msgKey]);
+        window.open(`https://wa.me/${phone}?text=${text}`, "_blank", "noopener");
+      }
+
+      function openEmail(subjectKey, bodyKey) {
+        const subject = encodeURIComponent(COPY[lang][subjectKey]);
+        const body = encodeURIComponent(COPY[lang][bodyKey]);
+        window.location.href = `mailto:${AGENCY_CONFIG.email}?subject=${subject}&body=${body}`;
+      }
+
+      function render() {
+        const isAr = lang === "ar";
+        document.documentElement.lang = isAr ? "ar" : "en";
+        document.documentElement.dir = isAr ? "rtl" : "ltr";
+        document.body.classList.toggle("lang-ar", isAr);
+
+        const c = COPY[lang];
+        const ids = [
+          "navBrand", "navPricingLink", "navDemoBtn", "langBtn", "heroEyebrow", "heroTitle",
+          "heroSub", "heroEmailCta", "heroWaCta", "heroDemoCta", "heroMetaText",
+          "phoneLabel", "phoneOpenLink", "compTitle", "compSub", "thFeature", "thPdf",
+          "thSaas", "thMenuLink", "priceTitle", "priceSub", "p1Name", "p1Price", "p1Note",
+          "bookStarterEmailBtn", "bookStarterWaBtn", "p2Name", "p2Tag", "p2Price", "p2Note",
+          "bookProEmailBtn", "bookProWaBtn", "payMethodsLabel", "stepsTitle",
+          "s1Kicker", "s1Title", "s1Desc", "s2Kicker", "s2Title", "s2Desc",
+          "s3Kicker", "s3Title", "s3Desc", "footerText", "footerDemoLink"
+        ];
+
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && c[id] !== undefined) el.textContent = c[id];
+        }
+
+        document.getElementById("compBody").innerHTML = c.compRows
+          .map(
+            (row) => `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td class="highlight-col">${row[3]}</td></tr>`
+          )
+          .join("");
+
+        document.getElementById("p1List").innerHTML = c.p1List
+          .map((x) => `<li><span class="feat-bullet">+</span><span>${x}</span></li>`)
+          .join("");
+
+        document.getElementById("p2List").innerHTML = c.p2List
+          .map((x) => `<li><span class="feat-bullet">+</span><span>${x}</span></li>`)
+          .join("");
+      }
+
+      document.getElementById("langBtn").addEventListener("click", () => {
+        lang = lang === "en" ? "ar" : "en";
+        render();
+      });
+
+      document.getElementById("heroEmailCta").addEventListener("click", () => openEmail("emailSubjectPreview", "waPreview"));
+      document.getElementById("heroWaCta").addEventListener("click", () => openWhatsApp("waPreview"));
+      document.getElementById("bookStarterEmailBtn").addEventListener("click", () => openEmail("emailSubjectStarter", "waStarter"));
+      document.getElementById("bookStarterWaBtn").addEventListener("click", () => openWhatsApp("waStarter"));
+      document.getElementById("bookProEmailBtn").addEventListener("click", () => openEmail("emailSubjectPro", "waPro"));
+      document.getElementById("bookProWaBtn").addEventListener("click", () => openWhatsApp("waPro"));
+
+      render();
+    })();
+  </script>
+</body>
+</html>
