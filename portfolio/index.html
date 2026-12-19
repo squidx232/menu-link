@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MenuLink — Concept Showcase, ROI Portfolio &amp; Egypt Expansion Deck</title>
+  <meta name="description" content="MenuLink illustrative multi-market concept showcase (UK, Canada &amp; Egypt), transparent ROI &amp; profit modeling, and Egypt expansion economics." />
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso: #120F0D;
+      --espresso-soft: #1E1916;
+      --espresso-line: #2F2823;
+      --paper: #FBF8F3;
+      --surface: #FFFFFF;
+      --surface-alt: #F1EAE0;
+      --ink: #120F0D;
+      --muted: #6B635B;
+      --muted-light: #B8AEA3;
+      --border: #E5DDD2;
+      --copper: #C8501A;
+      --copper-bright: #D95D24;
+      --copper-soft: #F7E8DF;
+      --emerald: #1C5C3D;
+      --emerald-soft: #E5F2EB;
+      --emerald-bright: #7ED9A4;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(18, 15, 13, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--espresso-line);
+      color: #FBF8F3;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      gap: 14px;
+    }
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-wordmark {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.45rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.84rem;
+      color: var(--muted-light);
+    }
+    @media (min-width: 840px) { .nav-links { display: flex; } }
+    .nav-links a:hover { color: #FFFFFF; }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 999px;
+      padding: 9px 17px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-copper { background: var(--copper-bright); color: #FFFFFF; }
+    .btn-copper:hover { background: var(--copper); }
+    .btn-ghost-dark { border-color: #3D342D; color: #FBF8F3; background: transparent; }
+    .btn-ghost-dark:hover { border-color: #7D6E62; }
+    .btn-ghost-light { border-color: var(--border); color: var(--ink); background: var(--surface); }
+    .btn-ghost-light:hover { border-color: var(--ink); }
+
+    /* Cover / Hero */
+    .cover {
+      background:
+        linear-gradient(180deg, rgba(18, 15, 13, 0.90) 0%, rgba(18, 15, 13, 0.96) 100%),
+        url('../assets/images/hero-cafe.jpg') center/cover no-repeat;
+      color: #FBF8F3;
+      padding: 68px 0 60px;
+      border-bottom: 1px solid var(--espresso-line);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--copper-bright);
+      padding: 5px 11px;
+      border: 1px solid rgba(217, 93, 36, 0.4);
+      border-radius: 999px;
+      margin-bottom: 20px;
+      background: rgba(217, 93, 36, 0.08);
+    }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: end;
+    }
+    @media (min-width: 900px) {
+      .cover-grid { grid-template-columns: 1.45fr 0.85fr; }
+    }
+    .cover h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5vw, 4.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .cover-sub {
+      font-size: 1.03rem;
+      color: #D7CFC6;
+      max-width: 610px;
+      margin-bottom: 26px;
+    }
+    .cover-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cover-ledger {
+      background: rgba(30, 25, 22, 0.9);
+      border: 1px solid var(--espresso-line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+    .ledger-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--espresso-line);
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px dashed #2E2722;
+      font-size: 0.88rem;
+      gap: 12px;
+    }
+    .ledger-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .ledger-row span:first-child { color: #CFC6BC; }
+    .ledger-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #FFFFFF; }
+    .ledger-val.green { color: var(--emerald-bright); }
+
+    /* Transparency Notice */
+    .disclosure {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 0;
+      font-size: 0.83rem;
+      color: #4A433D;
+    }
+    .disclosure strong { color: var(--ink); }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-dark { background: var(--espresso); color: #FBF8F3; border-top: 1px solid var(--espresso-line); }
+    .section-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .section-dark .section-kicker { color: var(--copper-bright); }
+    .section-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 0.98rem;
+      margin-bottom: 32px;
+    }
+    .section-dark .section-sub { color: var(--muted-light); }
+
+    /* 4 Reference Concept Cards */
+    .concepts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 780px) {
+      .concepts-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .concept-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .concept-media {
+      position: relative;
+      height: 196px;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+    .concept-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .concept-card:hover .concept-media img { transform: scale(1.03); }
+    .concept-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(18,15,13,0.12) 0%, rgba(18,15,13,0.72) 100%);
+    }
+    .concept-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(18, 15, 13, 0.88);
+      color: #FBF8F3;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .concept-badge.pilot { background: var(--copper); border-color: var(--copper-bright); }
+    .concept-market {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      color: #FFFFFF;
+      gap: 10px;
+    }
+    .concept-name {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.1;
+    }
+    .concept-city {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #E7DDD2;
+      white-space: nowrap;
+    }
+    .concept-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .concept-desc { font-size: 0.88rem; color: var(--muted); }
+    .concept-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .spec-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: #3E3731;
+      background: var(--surface-alt);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .concept-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .cm-lbl { font-size: 0.68rem; color: var(--muted); margin-bottom: 2px; }
+    .cm-val { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; font-weight: 700; color: var(--ink); }
+    .cm-val.gain { color: var(--emerald); }
+    .cm-sub { font-size: 0.68rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .concept-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+    }
+    .concept-foot a { color: var(--copper); font-weight: 600; }
+    .concept-foot a:hover { text-decoration: underline; }
+    .concept-model-note { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; color: var(--muted); }
+
+    /* Charts & Panel Layout */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-bottom: 28px;
+    }
+    @media (min-width: 900px) {
+      .charts-grid { grid-template-columns: 1.15fr 0.85fr; }
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+    .section-dark .panel {
+      background: var(--espresso-soft);
+      border-color: var(--espresso-line);
+      color: #FBF8F3;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .panel-title { font-size: 1.02rem; font-weight: 700; }
+    .panel-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .section-dark .panel-tag { color: var(--muted-light); }
+    .panel-caption { font-size: 0.8rem; color: var(--muted); margin-bottom: 16px; }
+    .section-dark .panel-caption { color: var(--muted-light); }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+    /* Interactive Calculator */
+    .calc-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 880px) {
+      .calc-box { grid-template-columns: 1.05fr 1fr; align-items: center; }
+    }
+    .slider-row { margin-bottom: 13px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .slider-val { font-family: 'JetBrains Mono', monospace; color: var(--copper); }
+    input[type="range"] { width: 100%; accent-color: var(--copper); cursor: pointer; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .kpi.dark { background: var(--espresso); border-color: var(--espresso); color: #FBF8F3; }
+    .kpi-lbl { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; }
+    .kpi.dark .kpi-lbl { color: var(--muted-light); }
+    .kpi-num { font-family: 'JetBrains Mono', monospace; font-size: 1.32rem; font-weight: 700; }
+    .kpi.dark .kpi-num { color: var(--emerald-bright); }
+    .kpi-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+    .kpi.dark .kpi-sub { color: var(--muted-light); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .section-dark .table-wrap {
+      background: var(--espresso-soft);
+      border-color: var(--espresso-line);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .section-dark th, .section-dark td { border-color: var(--espresso-line); }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    .section-dark th { background: #191512; color: var(--muted-light); }
+    .hl-cell { color: var(--emerald); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .section-dark .hl-cell { color: var(--emerald-bright); }
+
+    /* Egypt Expansion Grid */
+    .thesis-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+    @media (min-width: 780px) {
+      .thesis-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+    .thesis-item {
+      border-top: 2px solid var(--copper-bright);
+      padding-top: 12px;
+    }
+    .thesis-item h3 { font-size: 0.96rem; margin-bottom: 4px; color: #FFFFFF; }
+    .thesis-item p { font-size: 0.84rem; color: #CFC6BC; }
+
+    /* Roadmap */
+    .roadmap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+    @media (min-width: 780px) {
+      .roadmap { grid-template-columns: repeat(3, 1fr); }
+    }
+    .phase {
+      background: #1A1512;
+      border: 1px solid var(--espresso-line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .phase-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--copper-bright);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .phase h4 { font-size: 1rem; margin-bottom: 6px; }
+    .phase p { font-size: 0.83rem; color: #CFC6BC; }
+
+    /* CTA / Footer */
+    .cta-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .cta-panel { grid-template-columns: 1.35fr 0.65fr; }
+    }
+    .cta-actions { display: flex; flex-direction: column; gap: 10px; }
+    .method-note {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    footer {
+      background: var(--espresso);
+      color: var(--muted-light);
+      padding: 24px 0;
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a:hover { color: #FFFFFF; }
+
+    /* Print / PDF Styles */
+    @page { size: A4; margin: 9mm; }
+    @media print {
+      body { background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 92%; }
+      .nav, .no-print { display: none !important; }
+      .cover { padding: 34px 0 30px; }
+      .cover-grid { grid-template-columns: 1.35fr 0.9fr; gap: 22px; }
+      .section { padding: 18px 0; }
+      .section-title { font-size: 1.75rem; margin-bottom: 6px; }
+      .section-sub { font-size: 0.84rem; margin-bottom: 14px; }
+      .concepts-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .concept-media { height: 100px; }
+      .concept-name { font-size: 1.25rem; }
+      .concept-body { padding: 11px 13px 12px; gap: 8px; }
+      .concept-desc { font-size: 0.76rem; line-height: 1.4; }
+      .concept-metrics { padding-top: 8px; }
+      .cm-val { font-size: 0.84rem; }
+      .concept-foot { padding-top: 7px; font-size: 0.7rem; }
+      .charts-grid { grid-template-columns: 1.15fr 0.85fr; gap: 12px; margin-bottom: 14px; }
+      .section-dark .charts-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+      .panel { padding: 14px 16px; }
+      .table-wrap { overflow: visible !important; }
+      table { font-size: 0.76rem; }
+      th, td { padding: 7px 10px; }
+      .calc-box { grid-template-columns: 1.05fr 1fr; gap: 14px; padding: 14px 16px; }
+      .slider-row { margin-bottom: 7px; }
+      .kpi { padding: 10px 12px; }
+      .kpi-num { font-size: 1.12rem; }
+      .thesis-strip { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+      .roadmap { grid-template-columns: repeat(3, 1fr); gap: 11px; margin-top: 12px; }
+      .phase { padding: 12px 14px; }
+      .cta-panel { grid-template-columns: 1.35fr 0.65fr; padding: 20px 22px; gap: 16px; }
+      .page-break { break-before: page; page-break-before: always; }
+      .concept-card, .panel, .calc-box, .table-wrap, .phase, .cta-panel {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      input[type="range"] { display: none; }
+      .container { max-width: 100%; padding: 0 4px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav no-print">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand-lockup">
+        <img src="../assets/brand/logo.svg" alt="MenuLink" width="32" height="32" />
+        <span class="brand-wordmark">MenuLink</span>
+      </a>
+      <div class="nav-links">
+        <a href="#concepts">Concept Showcase</a>
+        <a href="#economics">ROI &amp; Charts</a>
+        <a href="#egypt">Egypt Expansion</a>
+        <a href="#methodology">Methodology</a>
+      </div>
+      <div class="nav-actions">
+        <a href="../index.html" class="btn btn-ghost-dark">Live Studio</a>
+        <a href="../demo/index.html" class="btn btn-ghost-dark">Full Demo</a>
+        <a href="./MenuLink-Portfolio-Deck.pdf" download class="btn btn-copper">Download PDF</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- COVER / HERO -->
+  <header class="cover">
+    <div class="container">
+      <span class="eyebrow">Concept Showcase &amp; Expansion Deck · UK · Canada · Egypt · Dec 2026</span>
+      <div class="cover-grid">
+        <div>
+          <h1>Zero-subscription QR menus built for global hospitality — now expanding into Egypt.</h1>
+          <p class="cover-sub">
+            MenuLink replaces sluggish 15 MB PDFs, monthly QR menu SaaS rent, and 20–30% aggregator commissions with a 1-second branded mobile menu routing orders via WhatsApp, SMS Text, Email Ticket, or View-Only mode.
+          </p>
+          <div class="cover-ctas no-print">
+            <a href="./MenuLink-Portfolio-Deck.pdf" download class="btn btn-copper">Download Investor &amp; Sales PDF</a>
+            <a href="../demo/index.html" class="btn btn-ghost-dark">Open Live Interactive Menu</a>
+            <a href="../contact.html" class="btn btn-ghost-dark">Request 24h Custom Preview</a>
+          </div>
+        </div>
+
+        <aside class="cover-ledger">
+          <div class="ledger-title">Architecture &amp; Commercial Snapshot</div>
+          <div class="ledger-row">
+            <span>Mobile Page Load (Static Edge)</span>
+            <span class="ledger-val">&lt; 1.0 sec</span>
+          </div>
+          <div class="ledger-row">
+            <span>Monthly Software Rent</span>
+            <span class="ledger-val green">$0 / mo</span>
+          </div>
+          <div class="ledger-row">
+            <span>Order Commission Fee</span>
+            <span class="ledger-val green">0%</span>
+          </div>
+          <div class="ledger-row">
+            <span>Global One-Time Pricing</span>
+            <span class="ledger-val">$79 / $149</span>
+          </div>
+          <div class="ledger-row">
+            <span>Egypt Local One-Time Pricing</span>
+            <span class="ledger-val">1,500 / 2,500 EGP</span>
+          </div>
+          <div class="ledger-row">
+            <span>Custom Preview Turnaround</span>
+            <span class="ledger-val">24 hours</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclosure">
+    <div class="container">
+      <strong>Transparency Notice:</strong> The four venue archetypes below are <strong>illustrative reference concepts</strong> built to demonstrate MenuLink's UK, Canada, and Egypt configurations and modeled unit economics—<strong>not historical paying clients</strong>. Financial comparisons use stated, editable assumptions and illustrative FX rates (1 GBP = $1.27, 1 CAD = $0.72, 1 USD = 50 EGP).
+    </div>
+  </div>
+
+  <!-- SECTION 1: 4 REFERENCE CONCEPTS -->
+  <section class="section page-break" id="concepts">
+    <div class="container">
+      <span class="section-kicker">Multi-Market Reference Architecture</span>
+      <h2 class="section-title">Four illustrative venue concepts across UK, Canada &amp; Egypt.</h2>
+      <p class="section-sub">
+        Each concept pairs a real hospitality workflow with MenuLink's localized currency, order-dispatch channel, and a transparent 12-month modeled value comparison against SaaS subscriptions and delivery-app commissions.
+      </p>
+
+      <div class="concepts-grid">
+        <!-- Concept 1: UK London -->
+        <article class="concept-card">
+          <div class="concept-media">
+            <img src="../assets/images/coffee-pour.jpg" alt="Specialty espresso pour representing UK cafe concept" />
+            <span class="concept-badge">Reference Concept 01 · Simulated Model</span>
+            <div class="concept-market">
+              <div class="concept-name">Thames &amp; Grain Coffee</div>
+              <div class="concept-city">London, UK · GBP £</div>
+            </div>
+          </div>
+          <div class="concept-body">
+            <p class="concept-desc">
+              High-footfall specialty espresso bar archetype configured for commuter pickup and in-store table scanning. Replaces a static PDF and removes monthly menu SaaS fees.
+            </p>
+            <div class="concept-specs">
+              <span class="spec-pill">SMS Text Orders</span>
+              <span class="spec-pill">View-Only Mode</span>
+              <span class="spec-pill">GBP £</span>
+              <span class="spec-pill">Pro: £117 once ($149)</span>
+            </div>
+            <div class="concept-metrics">
+              <div>
+                <div class="cm-lbl">Modeled Ticket / Mo.</div>
+                <div class="cm-val">£6.80 · 380</div>
+                <div class="cm-sub">25% app fee bench</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Break-Even Orders</div>
+                <div class="cm-val">69 orders</div>
+                <div class="cm-sub">~5.5 days modeled</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Yr-1 Net Value*</div>
+                <div class="cm-val gain">£8,223</div>
+                <div class="cm-sub">≈ $10,443 USD</div>
+              </div>
+            </div>
+            <div class="concept-foot">
+              <span class="concept-model-note">Includes £588/yr SaaS replaced + £7,752/yr fee avoidance</span>
+              <a href="../index.html#studio">Try in Studio →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 2: UK Manchester -->
+        <article class="concept-card">
+          <div class="concept-media">
+            <img src="../assets/images/pastry-counter.jpg" alt="Artisan pastry counter representing UK bakery concept" />
+            <span class="concept-badge">Reference Concept 02 · Simulated Model</span>
+            <div class="concept-market">
+              <div class="concept-name">Copper Kettle Bakery</div>
+              <div class="concept-city">Manchester, UK · GBP £</div>
+            </div>
+          </div>
+          <div class="concept-body">
+            <p class="concept-desc">
+              Artisan sourdough and morning pastry bakehouse archetype with dietary tags and advance pickup boxes routed straight to the counter inbox or WhatsApp.
+            </p>
+            <div class="concept-specs">
+              <span class="spec-pill">Email Ticket</span>
+              <span class="spec-pill">WhatsApp Pickup</span>
+              <span class="spec-pill">GBP £</span>
+              <span class="spec-pill">Pro: £117 once ($149)</span>
+            </div>
+            <div class="concept-metrics">
+              <div>
+                <div class="cm-lbl">Modeled Ticket / Mo.</div>
+                <div class="cm-val">£14.50 · 210</div>
+                <div class="cm-sub">25% app fee bench</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Break-Even Orders</div>
+                <div class="cm-val">33 orders</div>
+                <div class="cm-sub">~4.7 days modeled</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Yr-1 Net Value*</div>
+                <div class="cm-val gain">£9,726</div>
+                <div class="cm-sub">≈ $12,352 USD</div>
+              </div>
+            </div>
+            <div class="concept-foot">
+              <span class="concept-model-note">Includes £708/yr SaaS replaced + £9,135/yr fee avoidance</span>
+              <a href="../index.html#studio">Try in Studio →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 3: Canada Toronto -->
+        <article class="concept-card">
+          <div class="concept-media">
+            <img src="../assets/images/cafe-interior.jpg" alt="Warm bistro interior representing Canada brunch concept" />
+            <span class="concept-badge">Reference Concept 03 · Simulated Model</span>
+            <div class="concept-market">
+              <div class="concept-name">Maple &amp; Hearth Kitchen</div>
+              <div class="concept-city">Toronto, Canada · CAD $</div>
+            </div>
+          </div>
+          <div class="concept-body">
+            <p class="concept-desc">
+              All-day brunch and lunch bistro archetype built for SMS takeout orders and table-side visual browsing, sidestepping recurring North American menu-app subscriptions.
+            </p>
+            <div class="concept-specs">
+              <span class="spec-pill">SMS Text Orders</span>
+              <span class="spec-pill">View-Only Mode</span>
+              <span class="spec-pill">CAD $</span>
+              <span class="spec-pill">Pro: CA$207 once ($149)</span>
+            </div>
+            <div class="concept-metrics">
+              <div>
+                <div class="cm-lbl">Modeled Ticket / Mo.</div>
+                <div class="cm-val">CA$24 · 290</div>
+                <div class="cm-sub">25% app fee bench</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Break-Even Orders</div>
+                <div class="cm-val">35 orders</div>
+                <div class="cm-sub">~3.6 days modeled</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Yr-1 Net Value*</div>
+                <div class="cm-val gain">CA$21,621</div>
+                <div class="cm-sub">≈ $15,567 USD</div>
+              </div>
+            </div>
+            <div class="concept-foot">
+              <span class="concept-model-note">Includes CA$948/yr SaaS replaced + CA$20,880/yr fee avoidance</span>
+              <a href="../index.html#studio">Try in Studio →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Concept 4: Egypt Cairo -->
+        <article class="concept-card">
+          <div class="concept-media">
+            <img src="../assets/images/iced-latte.jpg" alt="Iced latte representing Egypt bilingual cafe concept" />
+            <span class="concept-badge pilot">Egypt Pilot Concept 04 · Simulated Model</span>
+            <div class="concept-market">
+              <div class="concept-name">Nile Brew House</div>
+              <div class="concept-city">Cairo, Egypt · EGP</div>
+            </div>
+          </div>
+          <div class="concept-body">
+            <p class="concept-desc">
+              Bilingual English (LTR) + Arabic (RTL) specialty cafe archetype designed for Egyptian mobile data speeds, local tourists, and instant WhatsApp cashier tickets.
+            </p>
+            <div class="concept-specs">
+              <span class="spec-pill">WhatsApp Cart</span>
+              <span class="spec-pill">EN + Arabic RTL</span>
+              <span class="spec-pill">EGP</span>
+              <span class="spec-pill">Pro: 2,500 EGP ($50)</span>
+            </div>
+            <div class="concept-metrics">
+              <div>
+                <div class="cm-lbl">Modeled Ticket / Mo.</div>
+                <div class="cm-val">EGP 185 · 450</div>
+                <div class="cm-sub">20% app fee bench</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Break-Even Orders</div>
+                <div class="cm-val">68 orders</div>
+                <div class="cm-sub">~4.5 days modeled</div>
+              </div>
+              <div>
+                <div class="cm-lbl">Yr-1 Net Value*</div>
+                <div class="cm-val gain">EGP 218,900</div>
+                <div class="cm-sub">≈ $4,378 USD</div>
+              </div>
+            </div>
+            <div class="concept-foot">
+              <span class="concept-model-note">Includes EGP 21,600/yr SaaS + EGP 199,800/yr fee avoidance</span>
+              <a href="../demo/index.html">Test AR/EN Demo →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ROI CHARTS & INTERACTIVE CALCULATOR -->
+  <section class="section section-alt page-break" id="economics">
+    <div class="container">
+      <span class="section-kicker">Transparent Unit Economics &amp; Charts</span>
+      <h2 class="section-title">How a one-time setup outperforms renting software &amp; paying app commissions.</h2>
+      <p class="section-sub">
+        Even conservatively assuming a venue only replaces a $59/mo QR menu subscription, MenuLink Pro pays for itself in 2.5 months. When guests order direct instead of through 25% commission apps, payback drops to under one week.
+      </p>
+
+      <div class="charts-grid">
+        <!-- SVG Chart 1: 12-Month Cumulative Outflow -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">12-Month Cumulative Cost Comparison (Single Venue)</div>
+            <div class="panel-tag">Modeled · USD</div>
+          </div>
+          <p class="panel-caption">Benchmark: 250 direct-eligible orders/mo at $12 avg ticket (25% aggregator fee = $750/mo) vs. $59/mo SaaS vs. $149 once.</p>
+          <svg class="chart-svg" viewBox="0 0 600 265" role="img" aria-label="12-month cumulative cost comparison chart">
+            <!-- Grid lines -->
+            <line x1="60" y1="30" x2="570" y2="30" stroke="#E5DDD2" stroke-dasharray="3 3" />
+            <line x1="60" y1="77" x2="570" y2="77" stroke="#E5DDD2" stroke-dasharray="3 3" />
+            <line x1="60" y1="125" x2="570" y2="125" stroke="#E5DDD2" stroke-dasharray="3 3" />
+            <line x1="60" y1="172" x2="570" y2="172" stroke="#E5DDD2" stroke-dasharray="3 3" />
+            <line x1="60" y1="220" x2="570" y2="220" stroke="#120F0D" stroke-width="1.2" />
+
+            <!-- Y axis labels (0 to $9,000) -->
+            <text x="52" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">$9,000</text>
+            <text x="52" y="81" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">$6,750</text>
+            <text x="52" y="129" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">$4,500</text>
+            <text x="52" y="176" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">$2,250</text>
+            <text x="52" y="224" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">$0</text>
+
+            <!-- X axis labels (M1, M3, M6, M9, M12) -->
+            <text x="60" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">M1</text>
+            <text x="153" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">M3</text>
+            <text x="292" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">M6</text>
+            <text x="431" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">M9</text>
+            <text x="570" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B635B">M12</text>
+
+            <!-- Shaded area for Aggregator Apps -->
+            <polygon points="60,204 153,172.5 292,125 431,77.5 570,30 570,220 60,220" fill="rgba(200,80,26,0.08)" />
+
+            <!-- Aggregator line ($750 -> $9,000) -->
+            <polyline fill="none" stroke="#C8501A" stroke-width="3" points="60,204.2 153,172.5 292,125 431,77.5 570,30" />
+            <circle cx="570" cy="30" r="4.5" fill="#C8501A" />
+            <text x="562" y="21" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#C8501A">$9,000</text>
+
+            <!-- Monthly SaaS line ($59 -> $708) -->
+            <polyline fill="none" stroke="#6B635B" stroke-width="2.5" stroke-dasharray="6 4" points="60,218.8 153,216.3 292,212.5 431,208.8 570,205.1" />
+            <circle cx="570" cy="205.1" r="4" fill="#6B635B" />
+            <text x="562" y="196" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#6B635B">SaaS $708/yr</text>
+
+            <!-- MenuLink Pro flat line ($149 one-time) -->
+            <line x1="60" y1="216.9" x2="570" y2="216.9" stroke="#1C5C3D" stroke-width="3" />
+            <circle cx="570" cy="216.9" r="4.5" fill="#1C5C3D" />
+            <text x="155" y="210" text-anchor="start" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#1C5C3D">MenuLink $149 once</text>
+          </svg>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:#C8501A"></span>Aggregator Commissions (25%)</span>
+            <span class="legend-item"><span class="swatch" style="background:#6B635B"></span>Menu SaaS ($59/mo)</span>
+            <span class="legend-item"><span class="swatch" style="background:#1C5C3D"></span>MenuLink Pro ($149 once)</span>
+          </div>
+        </div>
+
+        <!-- SVG Chart 2: Year-1 Modeled Value by Concept (USD Equiv) -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Modeled Year-1 Net Value per Concept</div>
+            <div class="panel-tag">USD Equiv. · Annual</div>
+          </div>
+          <p class="panel-caption">Each horizontal bar shows modeled annual SaaS savings + commission avoidance minus one-time setup cost.</p>
+          <svg class="chart-svg" viewBox="0 0 430 265" role="img" aria-label="Modeled Year-1 net value by market concept">
+            <!-- Maple & Hearth (CA): $15,567 (max bar = 250px) -->
+            <text x="8" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#120F0D">Maple &amp; Hearth (CA)</text>
+            <rect x="8" y="42" width="335" height="22" rx="4" fill="#1C5C3D" />
+            <text x="351" y="57" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#1C5C3D">$15,567</text>
+
+            <!-- Copper Kettle (UK): $12,352 -->
+            <text x="8" y="94" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#120F0D">Copper Kettle (UK)</text>
+            <rect x="8" y="102" width="266" height="22" rx="4" fill="#C8501A" />
+            <text x="282" y="117" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#C8501A">$12,352</text>
+
+            <!-- Thames & Grain (UK): $10,443 -->
+            <text x="8" y="154" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#120F0D">Thames &amp; Grain (UK)</text>
+            <rect x="8" y="162" width="225" height="22" rx="4" fill="#D95D24" />
+            <text x="241" y="177" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#D95D24">$10,443</text>
+
+            <!-- Nile Brew House (EG): $4,378 -->
+            <text x="8" y="214" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600" fill="#120F0D">Nile Brew House (EG)</text>
+            <rect x="8" y="222" width="94" height="22" rx="4" fill="#120F0D" />
+            <text x="110" y="237" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#120F0D">$4,378</text>
+          </svg>
+          <p style="font-size:0.72rem; color:var(--muted); margin-top:8px;">
+            Illustrative FX rates: £1 = $1.27 · CA$1 = $0.72 · $1 = 50 EGP. Individual venue scenarios — not summed client revenue.
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Calculator -->
+      <div class="calc-box">
+        <div>
+          <h3 style="font-size:1.05rem; margin-bottom:4px;">Interactive Venue Profit &amp; Payback Calculator</h3>
+          <p style="font-size:0.82rem; color:var(--muted); margin-bottom:16px;">Adjust sliders to model any single or multi-branch cafe, bakery, or restaurant.</p>
+          <div class="slider-row">
+            <div class="slider-head"><span>Average Direct-Eligible Order Value</span><span class="slider-val" id="vTicket">$12</span></div>
+            <input type="range" id="sTicket" min="4" max="50" value="12" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Monthly Orders Shifted Direct / Location</span><span class="slider-val" id="vOrders">250 orders</span></div>
+            <input type="range" id="sOrders" min="50" max="1000" step="25" value="250" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Aggregator Commission Avoided</span><span class="slider-val" id="vComm">25%</span></div>
+            <input type="range" id="sComm" min="10" max="35" value="25" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Monthly QR Menu SaaS Fee Replaced</span><span class="slider-val" id="vSaas">$59 / mo</span></div>
+            <input type="range" id="sSaas" min="0" max="120" value="59" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Locations</span><span class="slider-val" id="vLocs">1</span></div>
+            <input type="range" id="sLocs" min="1" max="15" value="1" />
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-lbl">Break-Even Orders / Loc.</div>
+            <div class="kpi-num" id="oBreak">50</div>
+            <div class="kpi-sub" id="oDays">~6.0 days modeled</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">3-Year SaaS Rent Saved</div>
+            <div class="kpi-num" id="oSaas3">$1,975</div>
+            <div class="kpi-sub">net of MenuLink Pro</div>
+          </div>
+          <div class="kpi dark">
+            <div class="kpi-lbl">Year-1 Net Value Retained</div>
+            <div class="kpi-num" id="oYr1">$9,559</div>
+            <div class="kpi-sub">SaaS + commission savings</div>
+          </div>
+          <div class="kpi dark">
+            <div class="kpi-lbl">3-Year Net Value Retained</div>
+            <div class="kpi-num" id="oYr3">$28,975</div>
+            <div class="kpi-sub" id="oSetup">vs. $149 one-time setup</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benchmark Table -->
+      <div class="table-wrap" style="margin-top:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Comparison Dimension</th>
+              <th>Static PDF / Photo</th>
+              <th>Monthly QR Menu SaaS</th>
+              <th>MenuLink (One-Time)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1-Year Software Cost (1 Loc.)</strong></td>
+              <td>$0 (high friction)</td>
+              <td>$588 – $948 / yr</td>
+              <td class="hl-cell">$79 – $149 once</td>
+            </tr>
+            <tr>
+              <td><strong>3-Year Software Cost (1 Loc.)</strong></td>
+              <td>Reprint &amp; design fees</td>
+              <td>$1,764 – $2,844</td>
+              <td class="hl-cell">$79 – $149 once</td>
+            </tr>
+            <tr>
+              <td><strong>Direct Order Channels</strong></td>
+              <td>None</td>
+              <td>Often gated to top tier</td>
+              <td class="hl-cell">WhatsApp, SMS, Email, View-Only</td>
+            </tr>
+            <tr>
+              <td><strong>Bilingual EN (LTR) + AR (RTL)</strong></td>
+              <td>Two separate PDFs</td>
+              <td>Paid add-on / plugin</td>
+              <td class="hl-cell">Built-in one-tap toggle</td>
+            </tr>
+            <tr>
+              <td><strong>Hosting Overhead</strong></td>
+              <td>Drive / cloud links</td>
+              <td>Database-backed SaaS</td>
+              <td class="hl-cell">Static edge (~$0 variable cost)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EGYPT EXPANSION & INVESTOR THESIS -->
+  <section class="section section-dark page-break" id="egypt">
+    <div class="container">
+      <span class="section-kicker">Market Expansion · Investor Brief</span>
+      <h2 class="section-title">Discovering Egypt: WhatsApp-native demand meets zero-rent economics.</h2>
+      <p class="section-sub">
+        Built with multi-channel workflows modeled for UK, Canada, and global hospitality—MenuLink is now launching its founding-partner pilot across Cairo, Alexandria, Sheikh Zayed, El Gouna, Dahab, and Luxor.
+      </p>
+
+      <div class="thesis-strip">
+        <div class="thesis-item">
+          <h3>WhatsApp-First Buying Culture</h3>
+          <p>Egyptian cafes, bakeries, and patisseries already take orders manually over WhatsApp and DMs. MenuLink turns unstructured chats into itemized cashier tickets with 0% commission.</p>
+        </div>
+        <div class="thesis-item">
+          <h3>Currency-Resilient One-Time Offer</h3>
+          <p>Local venues resist FX-denominated monthly SaaS bills. Pricing at 1,500 EGP Starter / 2,500 EGP Pro one-time eliminates recurring FX anxiety and lowers close friction.</p>
+        </div>
+        <div class="thesis-item">
+          <h3>Near-Zero Variable Delivery Cost</h3>
+          <p>Lightweight static builds deploy on free edge hosting with rapid preview turnaround—supporting strong gross margins and direct-outreach expansion without heavy ad spend.</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <!-- SVG Chart 3: 12-Month Scenario Revenue (Investor Model) -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">12-Month Illustrative Revenue Scenarios (USD Equiv.)</div>
+            <div class="panel-tag">Projected · Not Actuals</div>
+          </div>
+          <p class="panel-caption">Blended ARPU: Egypt 2,000 EGP ($40) one-time · Global $114 one-time. Excludes optional future care retainers.</p>
+          <svg class="chart-svg" viewBox="0 0 540 245" role="img" aria-label="12-month revenue scenario projection bar chart">
+            <line x1="56" y1="30" x2="515" y2="30" stroke="#342C26" stroke-dasharray="3 3" />
+            <line x1="56" y1="88" x2="515" y2="88" stroke="#342C26" stroke-dasharray="3 3" />
+            <line x1="56" y1="146" x2="515" y2="146" stroke="#342C26" stroke-dasharray="3 3" />
+            <line x1="56" y1="204" x2="515" y2="204" stroke="#6B635B" stroke-width="1.2" />
+
+            <!-- Y axis ($0 to $45,000) -->
+            <text x="48" y="34" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B8AEA3">$45k</text>
+            <text x="48" y="92" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B8AEA3">$30k</text>
+            <text x="48" y="150" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B8AEA3">$15k</text>
+            <text x="48" y="208" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B8AEA3">$0</text>
+
+            <!-- Conservative: EG $7,200 (28px) + Global 5/mo = $6,840 (26px) = $14,040 -->
+            <rect x="98" y="176" width="84" height="28" fill="#D95D24" />
+            <rect x="98" y="150" width="84" height="26" fill="#7ED9A4" />
+            <text x="140" y="142" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">$14.0k</text>
+            <text x="140" y="222" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#FBF8F3">Conservative</text>
+            <text x="140" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#B8AEA3">15 EG + 5 Global / mo</text>
+
+            <!-- Base: EG $14,400 (56px) + Global 10/mo = $13,680 (53px) = $28,080 -->
+            <rect x="242" y="148" width="84" height="56" fill="#D95D24" />
+            <rect x="242" y="95" width="84" height="53" fill="#7ED9A4" />
+            <text x="284" y="87" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">$28.1k</text>
+            <text x="284" y="222" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#FBF8F3">Base Case</text>
+            <text x="284" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#B8AEA3">30 EG + 10 Global / mo</text>
+
+            <!-- Upside: EG $28,800 (111px) + Global 12/mo = $16,416 (63px) = $45,216 (cap bar clean to 174px) -->
+            <rect x="386" y="93" width="84" height="111" fill="#D95D24" />
+            <rect x="386" y="30" width="84" height="63" fill="#7ED9A4" />
+            <text x="428" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">$45.2k</text>
+            <text x="428" y="222" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#FBF8F3">Upside</text>
+            <text x="428" y="236" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#B8AEA3">60 EG + 12 Global / mo</text>
+          </svg>
+          <div class="legend" style="color:#B8AEA3">
+            <span class="legend-item"><span class="swatch" style="background:#D95D24"></span>Egypt Cohort ($40 blended)</span>
+            <span class="legend-item"><span class="swatch" style="background:#7ED9A4"></span>Global Arbitrage ($114 blended)</span>
+          </div>
+        </div>
+
+        <!-- Investor Unit Economics Table -->
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario (12 Mo.)</th>
+                <th>Egypt Venues</th>
+                <th>Egypt Rev (EGP)</th>
+                <th>Global Rev</th>
+                <th>Combined USD</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Conservative</strong><br /><span style="color:#B8AEA3;font-size:0.74rem">15 EG / 5 Global mo.</span></td>
+                <td class="mono">180</td>
+                <td class="mono">360,000</td>
+                <td class="mono">$6,840</td>
+                <td class="hl-cell">$14,040</td>
+              </tr>
+              <tr>
+                <td><strong>Base Case</strong><br /><span style="color:#B8AEA3;font-size:0.74rem">30 EG / 10 Global mo.</span></td>
+                <td class="mono">360</td>
+                <td class="mono">720,000</td>
+                <td class="mono">$13,680</td>
+                <td class="hl-cell">$28,080</td>
+              </tr>
+              <tr>
+                <td><strong>Upside</strong><br /><span style="color:#B8AEA3;font-size:0.74rem">60 EG / 12 Global mo.</span></td>
+                <td class="mono">720</td>
+                <td class="mono">1,440,000</td>
+                <td class="mono">$16,416</td>
+                <td class="hl-cell">$45,216</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="padding:14px; font-size:0.78rem; color:#B8AEA3; border-top:1px solid var(--espresso-line);">
+            <strong>Future Upside Lever (Optional):</strong> Managed menu-update care plan (e.g., 350 EGP / $7 per month) if 30% of Base Case venues opt in adds ~38,000 EGP/mo (~$756 MRR) on top of one-time setup revenue. Illustrative model only.
+          </div>
+        </div>
+      </div>
+
+      <div class="roadmap">
+        <div class="phase">
+          <span class="phase-tag">Phase 1 · Open Now</span>
+          <h4>Egypt Founding-Partner Pilot</h4>
+          <p>Direct outreach across Cairo (Zamalek, Maadi, Heliopolis, New Cairo, Sheikh Zayed), Alexandria, El Gouna, Dahab &amp; Luxor with free 24-hour custom previews.</p>
+        </div>
+        <div class="phase">
+          <span class="phase-tag">Phase 2 · Scale</span>
+          <h4>Case-Study Flywheel &amp; Referrals</h4>
+          <p>Convert initial pilot venues into verified local testimonials, table-QR referral links, and multi-branch hospitality packages across Egypt and the GCC.</p>
+        </div>
+        <div class="phase">
+          <span class="phase-tag">Phase 3 · Global Arbitrage</span>
+          <h4>Cross-Border USD / GBP / CAD</h4>
+          <p>Pair Egypt fulfillment agility with UK, Canada, and Gulf sales ($79 / $149 one-time) plus optional care plans and white-label agency partnerships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: CTA & METHODOLOGY -->
+  <section class="section page-break" id="methodology">
+    <div class="container">
+      <div class="cta-panel">
+        <div>
+          <span class="section-kicker" style="margin-bottom:6px;">Work With MenuLink</span>
+          <h2 class="section-title" style="font-size:2rem; margin-bottom:8px;">See your venue live in 24 hours — or discuss partnership.</h2>
+          <p style="color:var(--muted); font-size:0.93rem;">
+            Send a link or photo of your current menu and we will build a working mobile preview with your brand name, currency, and preferred order channel before you pay anything. Investors and agency partners can email us directly for live demo walkthroughs.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a href="../contact.html" class="btn btn-copper">Request Free 24h Preview</a>
+          <a href="mailto:sales@themenulink.net" class="btn btn-ghost-light mono">sales@themenulink.net</a>
+          <a href="https://wa.me/201270006499" class="btn btn-ghost-light mono">WhatsApp: +20 127 000 6499</a>
+        </div>
+      </div>
+
+      <div class="method-note">
+        <strong>Model Assumptions &amp; Disclosure:</strong> All four venue archetypes (<em>Thames &amp; Grain Coffee</em>, <em>Copper Kettle Bakery</em>, <em>Maple &amp; Hearth Kitchen</em>, and <em>Nile Brew House</em>) are illustrative fictional reference concepts created solely to showcase MenuLink's product flexibility across currencies, languages, and ordering channels—they are not real or historical paying clients. Savings and payback calculations reflect hypothetical direct-order shift scenarios (Annual Value = [Monthly Direct Orders × Avg Ticket × App Commission % + Monthly SaaS Fee] × 12 − One-Time Setup Fee). Revenue scenarios are forward-looking projections, not guaranteed outcomes. FX conversions use illustrative rounded rates (£1 = $1.27, CA$1 = $0.72, $1 = 50 EGP).
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand-lockup">
+        <img src="../assets/brand/logo.svg" alt="MenuLink" width="26" height="26" />
+        <span class="brand-wordmark" style="color:#FBF8F3">MenuLink</span>
+        <span>· themenulink.net</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Home &amp; Studio</a>
+        <a href="../demo/index.html">Live Demo</a>
+        <a href="../contact.html">Contact</a>
+        <a href="mailto:sales@themenulink.net">sales@themenulink.net</a>
+        <a href="tel:+201270006499">+20 127 000 6499</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const sTicket = document.getElementById('sTicket');
+      const sOrders = document.getElementById('sOrders');
+      const sComm = document.getElementById('sComm');
+      const sSaas = document.getElementById('sSaas');
+      const sLocs = document.getElementById('sLocs');
+
+      function fmt(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function update() {
+        const ticket = Number(sTicket.value);
+        const orders = Number(sOrders.value);
+        const comm = Number(sComm.value) / 100;
+        const saas = Number(sSaas.value);
+        const locs = Number(sLocs.value);
+
+        document.getElementById('vTicket').textContent = '$' + ticket;
+        document.getElementById('vOrders').textContent = orders + ' orders';
+        document.getElementById('vComm').textContent = Math.round(comm * 100) + '%';
+        document.getElementById('vSaas').textContent = '$' + saas + ' / mo';
+        document.getElementById('vLocs').textContent = String(locs);
+
+        const setupTotal = 149 * locs;
+        const feePerOrder = Math.max(0.01, ticket * comm);
+        const breakEvenOrders = Math.ceil(149 / feePerOrder);
+        const days = Math.max(0.1, (breakEvenOrders / orders) * 30);
+
+        const yr1Gross = (orders * feePerOrder + saas) * 12 * locs;
+        const yr1Net = yr1Gross - setupTotal;
+        const yr3Net = yr1Gross * 3 - setupTotal;
+        const saas3Net = Math.max(0, saas * 36 * locs - setupTotal);
+
+        document.getElementById('oBreak').textContent = breakEvenOrders + ' orders';
+        document.getElementById('oDays').textContent = '~' + days.toFixed(1) + ' days modeled';
+        document.getElementById('oSaas3').textContent = fmt(saas3Net);
+        document.getElementById('oYr1').textContent = fmt(yr1Net);
+        document.getElementById('oYr3').textContent = fmt(yr3Net);
+        document.getElementById('oSetup').textContent = 'vs. ' + fmt(setupTotal) + ' one-time setup';
+      }
+
+      [sTicket, sOrders, sComm, sSaas, sLocs].forEach((el) => el.addEventListener('input', update));
+      update();
+    })();
+  </script>
+</body>
+</html>
